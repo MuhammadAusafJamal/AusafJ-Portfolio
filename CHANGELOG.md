@@ -12,6 +12,23 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 Nothing yet.
 
+## [0.13.0]—2026-12-03
+
+### Changed
+
+- **A new AJ logo.** The A and the J are one continuous line, with a red crossbar. It
+  replaces the plain "A" in the favicon, the iOS home-screen icon, and the corner of the
+  share cards, and it now sits beside the name in the nav. On phones it stands in for the
+  "AJ" text. The stroke takes each look's text colour; the crossbar stays red.
+- **The style guide** opens with a Logo section on every look's page: the mark at three
+  sizes, the crossbar red, and the wordmark typeface.
+
+### Added
+
+- **Email signature images** under `/signature/`: the header pattern, photo, logo lockup,
+  and LinkedIn, GitHub and Upwork icons, about 40 KB in all. Gmail caps a signature at
+  10,000 characters, so the signature links to these instead of embedding them.
+
 ## [0.12.1]—2026-11-04
 
 ### Fixed
