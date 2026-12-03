@@ -23,6 +23,7 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { LookPickerButton } from '@/components/look-picker';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { Mark } from '@/components/ui/mark';
 
 const LINKS = [
   { href: '/projects', label: 'Projects' },
@@ -52,7 +53,8 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
         className="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur-sm"
       >
         <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-6 px-5 md:px-8">
-          <Link href="/" className="font-mono text-xs no-underline">
+          <Link href="/" className="flex items-center gap-2 font-mono text-xs no-underline">
+            <Mark className="size-5 shrink-0" />
             {name}
           </Link>
 
@@ -115,11 +117,11 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
       >
         <Link
           href="/"
-          className="rounded-full px-2 py-1 font-mono text-xs font-medium no-underline text-text transition-colors duration-micro ease-standard hover:text-text"
+          className="flex items-center gap-2 rounded-full px-2 py-1 font-mono text-xs font-medium no-underline text-text transition-colors duration-micro ease-standard hover:text-text"
           aria-label={`${name} home`}
         >
+          <Mark className="size-4 shrink-0" />
           <span className="hidden sm:inline">{name}</span>
-          <span className="sm:hidden">AJ</span>
         </Link>
 
         <span className="h-3.5 w-px bg-border shrink-0" aria-hidden="true" />
