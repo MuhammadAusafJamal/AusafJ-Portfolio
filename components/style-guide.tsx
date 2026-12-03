@@ -8,6 +8,7 @@
  */
 import type { Testimonial } from '@ausaf/schema/types';
 import { Avatar } from '@/components/ui/avatar';
+import { Mark } from '@/components/ui/mark';
 import { Nav } from '@/components/nav';
 import { Quote } from '@/components/ui/quote';
 import { StatusDot } from '@/components/ui/status-dot';
@@ -289,6 +290,39 @@ export function StyleGuide({ look = 'default' }: { look?: 'default' | LookId }) 
       </header>
 
       <div className="flex flex-col gap-24">
+        <Section
+          id="logo"
+          title="Logo"
+          intro="The A and the J drawn as one continuous line, end to end, with a red crossbar. The same mark in every look: the line takes the look's text colour, and the crossbar is always red."
+        >
+          <div className="flex flex-col">
+            <Row>
+              <span className="flex w-36 shrink-0 items-end gap-4">
+                <Mark className="size-16" />
+                <Mark className="size-8" />
+                <Mark className="size-4" />
+              </span>
+              <span className="text-sm text-muted">
+                64 · 32 · 16px. On the site it is always the flat mark: the nav, the favicon, the
+                iOS icon and the corner of the share cards.
+              </span>
+            </Row>
+            <Row>
+              <code className="w-36 shrink-0 font-mono text-sm">#e62429</code>
+              <span className="text-sm text-muted">
+                Crossbar only. Never recolour it, never use the red for the line.
+              </span>
+            </Row>
+            <Row>
+              <code className="w-36 shrink-0 font-mono text-sm">Space Grotesk</code>
+              <span className="text-sm text-muted">
+                The wordmark in the full lockup, MUHAMMAD / AUSAF JAMAL with END TO END. Lockups and
+                the folded and deep versions live in the brand pack, not on the site.
+              </span>
+            </Row>
+          </div>
+        </Section>
+
         <Section id="color" title="Color" intro={copy.colorIntro}>
           <div className="flex flex-col">
             {COLORS.map((c) => (
