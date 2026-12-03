@@ -10,6 +10,10 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.13.0]—2026-12-03
+
 ### Changed
 
 - **A new AJ logo.** The A and the J are one continuous line, with a red crossbar. It
