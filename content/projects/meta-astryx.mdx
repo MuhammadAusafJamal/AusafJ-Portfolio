@@ -1,0 +1,64 @@
+---
+title: Meta Astryx
+slug: meta-astryx
+summary: Two merged PRs in Meta's open-source design system. Less JavaScript before first paint, and a bottom sheet that stops closing by accident.
+role: Open-source contributor
+startDate: '2026-11-13'
+endDate: '2026-11-25'
+status: live
+featured: true
+order: 0
+categories:
+  - web
+stack:
+  - TypeScript
+  - React
+links:
+  repo: https://github.com/meta/astryx
+metrics:
+  - label: merged pull requests
+    value: '2'
+    detail: A performance change and a bug fix, both reviewed and merged by Meta maintainers.
+  - label: less JS before first paint
+    value: '−4 KB'
+    detail: Gzip, on a page that uses Selector. 118.5 KB down to 114.5 KB.
+draft: false
+---
+
+## Problem
+
+Astryx is Meta's open-source design system, about 35,000 stars on GitHub. I picked up two
+problems in it.
+
+`Selector` and `MultiSelector` open as a popover on desktop and as a bottom sheet on touch
+screens. Both imported the sheet statically, so every desktop page with a dropdown shipped the
+sheet frame, `Section` and `Heading` in its first-paint JavaScript and never showed any of it.
+
+`BottomSheet` had a dismissal bug. Start a press inside the sheet, say selecting text in a field
+or dragging a slider, release it over the backdrop, and the sheet closed and took the user's work
+with it. The browser sends that `click` to the nearest common ancestor of the two points, which
+is the `<dialog>` itself, so it looked like a backdrop click.
+
+## Approach
+
+[#12075](https://github.com/meta/astryx/pull/12075) moves the sheet frame into its own module,
+loaded through the library's shared module loader. The load starts on intent: a pointer landing
+on the trigger, a mouse entering it, focus, or a request to open. A tap made before the frame
+arrives still opens the sheet once it does, with focus in the list, and a failed load warns once
+and lets go of the pending open, so the trigger never claims a list that isn't there.
+
+[#11611](https://github.com/meta/astryx/pull/11611) reuses `useBackdropPress`, the hook `Dialog`
+and `Drawer` already use, so a sheet only closes when the press both starts and ends on the
+backdrop. It covers `BottomSheet` and each step of `BottomSheetSwitcher`, with unit tests, a
+Storybook fixture and a Playwright accessibility spec.
+
+## Hard decision
+
+The bug fix changed a written rule, not just code. The overlay-dismissal spec listed which
+components follow the start-and-end rule, and `BottomSheet` wasn't on it, so review paused until
+an engineering owner agreed to extend it. The spec change went in with the fix.
+
+The performance change went through four rounds of requested changes. Most were about the
+description: the reviewer measured the saving at 4.7 to 4.9 KB on a real page, and the PR had to
+state exactly which number the bundle check reports and why. Meta's design reviewer then compared
+both components before and after, in light and dark, before it merged.

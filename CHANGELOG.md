@@ -10,7 +10,23 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **Meta Astryx case study** (`/projects/meta-astryx`). Two pull requests merged into Meta's
+  open-source design system in November 2026: the Selector's mobile bottom sheet now loads
+  on intent, taking 4 KB of gzip JavaScript off first paint, and a bottom sheet no longer
+  closes when a press starts inside it and ends on the backdrop. It replaces Madadgar among
+  the three featured projects on the homepage; Madadgar stays on `/projects`.
+- **AI on `/about`**: a paragraph on the AI work (Madadgar's agent pipeline, this site built
+  with Claude Code, learning LLMs and RAG), an open-source line, and two new FAQ answers.
+
+### Changed
+
+- **Open to AI and forward-deployed roles.** The availability line now reads "Open to SWE,
+  AI and forward-deployed roles, Karachi or remote", and the proof line ends "Now learning
+  LLMs and RAG."
+- **Skills:** Tooling becomes "AI & tooling", adding LLM agents, Claude Code, Claude API and
+  RAG.
 
 ## [0.13.0]—2026-12-03
 
