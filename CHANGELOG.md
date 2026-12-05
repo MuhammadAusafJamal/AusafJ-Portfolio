@@ -10,6 +10,12 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Fixed
+
+- **Suit Up cursor on any background.** It still vanished over red type and buttons outside
+  the red pages. The ring and dot now carry their own dark and light edges, so they show on
+  dark, red, white and yellow alike.
+
 ## [0.14.2]—2026-12-06
 
 ### Fixed
