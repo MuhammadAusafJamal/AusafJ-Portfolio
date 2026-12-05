@@ -22,6 +22,9 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
   gives it.
 - **Suit Up hero name between 721 and 1400 px wide.** It ran under the pitch column. It now
   shrinks to fit its column on one line, and wraps only below about 960 px.
+- **Suit Up cursor on the Contact page.** Its red centre dot vanished against the red page,
+  leaving an empty ring. The cursor turns white there now, as it already did on the
+  homepage's red contact band.
 
 ## [0.14.0]—2026-12-05
 

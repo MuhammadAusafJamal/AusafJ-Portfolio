@@ -126,7 +126,8 @@ function cursor(signal: AbortSignal): Cleanup {
     if (tag!.textContent !== label) tag!.textContent = label;
     cur.classList.toggle(
       'on-red',
-      el.closest('#contact, .hero-name, .hero-actions a:first-child') !== null
+      el.closest('#contact, .hero-name, .hero-actions a:first-child, body:has(.contact-page)') !==
+        null
     );
   };
 
