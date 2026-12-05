@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.14.1]—2026-12-06
+
 ### Added
 
 - **A cover for the Meta Astryx case study**: the Astryx homepage, in place of the
