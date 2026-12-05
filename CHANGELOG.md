@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.14.3]—2026-12-06
+
 ### Fixed
 
 - **Suit Up cursor on any background.** It still vanished over red type and buttons outside
