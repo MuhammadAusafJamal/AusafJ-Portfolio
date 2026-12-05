@@ -16,17 +16,21 @@
  */
 import { Check, Palette } from 'lucide-react';
 import { clsx } from 'clsx';
-import { LOOKS } from '@/lib/looks';
+import { ENABLED_LOOKS } from '@/lib/looks';
 
 export const LOOK_PICKER_ID = 'look-picker';
 
 const OPTIONS = [
   { id: 'dark', label: 'Default', summary: 'Calm and editorial. Light or dark with the toggle.' },
-  ...LOOKS,
+  ...ENABLED_LOOKS,
 ];
+
+/** With nothing to switch to, the site has one design and the triggers stay out of the way. */
+export const HAS_LOOKS = OPTIONS.length > 1;
 
 /** The nav's trigger: an icon button sized to sit beside the theme toggle. */
 export function LookPickerButton({ className }: { className?: string }) {
+  if (!HAS_LOOKS) return null;
   return (
     <button
       type="button"
@@ -44,6 +48,7 @@ export function LookPickerButton({ className }: { className?: string }) {
 }
 
 export function LookPicker() {
+  if (!HAS_LOOKS) return null;
   return (
     <div
       popover="auto"
@@ -52,7 +57,9 @@ export function LookPicker() {
       className="look-picker rounded-card border border-border bg-surface p-6 text-text"
     >
       <p className="text-lg font-semibold">Pick a look</p>
-      <p className="mt-1 text-sm text-muted">Same site, four designs. Your choice is remembered.</p>
+      <p className="mt-1 text-sm text-muted">
+        Same site, {OPTIONS.length} designs. Your choice is remembered.
+      </p>
 
       <ul className="mt-6 flex flex-col gap-2">
         {OPTIONS.map((option) => (

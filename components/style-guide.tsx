@@ -208,6 +208,42 @@ const COPY: Record<'default' | LookId, Copy> = {
       </>
     ),
   },
+  marvel: {
+    title: 'Style guide: Suit Up',
+    palette:
+      'A comic book with a HUD. Charcoal paper with a faint halftone, Marvel red for anything you click, and a yellow caption box for labels. No gradients and no glow: panels get a 3px ink border and a hard red offset shadow on hover.',
+    colorIntro:
+      'Swatches read live from the Suit Up tokens. This page is locked to the look whatever theme you have picked. Three extra variables sit outside the shared set: --red, --yellow and --ink.',
+    typeIntro:
+      'Anton for headlines, set uppercase and huge. Hanken Grotesk for running text, JetBrains Mono for captions, dates and the terminal email. None of them download until this look is on.',
+    mono: 'JetBrains Mono: captions, dates, tags, and the "> ping" email line.',
+    shapeIntro:
+      'Square everywhere. Panels are 3px ink frames with a yellow caption box hanging off the top-left corner. Project covers get red HUD brackets in each corner.',
+    tagRadius: 'rounded-tag · 0',
+    cardRadius: 'rounded-card · 0',
+    motionIntro:
+      'The homepage opens with the AJ mark drawing itself and a red halftone flood, once per visit. Panels swing in on scroll and tilt toward the cursor, and the hero reveals a comic version of the photo under the pointer. Every scroll-in animation finishes within the first 160px of entering. Reduced motion turns all of it off, intro included.',
+    easing: (
+      <>
+        Entrances use <code className="font-mono text-xs">cubic-bezier(0.16, 1, 0.3, 1)</code>, a
+        fast start and a long settle. Hover lifts use a slight overshoot,{' '}
+        <code className="font-mono text-xs">cubic-bezier(0.34, 1.56, 0.64, 1)</code>.
+      </>
+    ),
+    primaryButton:
+      'The primary button is solid red with white text, and turns white with ink text on hover. Red is kept for things you can click, plus the logo crossbar under headings.',
+    statusDot: (
+      <>
+        The dot prints yellow here, like the caption boxes. It still pulses only while the status is
+        open, and stops under <code className="font-mono text-xs">prefers-reduced-motion</code>.
+      </>
+    ),
+    links: (
+      <>
+        Links keep the underline. <a href="#color">Selected text</a> turns red with white text.
+      </>
+    ),
+  },
   console: {
     title: 'Style guide: Console',
     palette:

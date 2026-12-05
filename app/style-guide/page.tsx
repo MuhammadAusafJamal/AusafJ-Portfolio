@@ -10,7 +10,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StyleGuide } from '@/components/style-guide';
-import { LOOKS } from '@/lib/looks';
+import { ENABLED_LOOKS as LOOKS } from '@/lib/looks';
 
 export const metadata: Metadata = {
   title: 'Style guide',

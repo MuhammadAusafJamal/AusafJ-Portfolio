@@ -1,0 +1,2777 @@
+/* Suit Up look (`?theme=marvel`). See `lib/looks.ts`.
+ *
+ * A comic book with a HUD: charcoal paper with a faint halftone, Marvel red, a yellow
+ * caption box, Anton for anything loud. This file is fetched only while the look is
+ * on, so none of it costs a visitor on any other look. The motion that needs script
+ * (the intro, the WebGL hero, the cursor) lives in `lib/marvel/runtime.ts`, loaded the
+ * same way.
+ *
+ * It restyles the same markup every look shares, so a few things are drawn from CSS
+ * alone: the section kickers, the "Assemble." heading, the reading progress bar.
+ *
+ * Scroll-in animations finish early (`entry 0% entry min(160px, 60%)`), never on a
+ * `cover` range. Ending later leaves elements resting half-faded at the fold. */
+
+.marvel {
+  --red: #e62429;
+  --red-deep: #c41e23;
+  --yellow: #f5d300;
+  --ink: #0b0b0c;
+  --panel: #202026;
+  --line: #34333a;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --color-bg: #17171b;
+  --color-surface: var(--panel);
+  --color-surface-2: #26262c;
+  --color-border: var(--line);
+  --color-border-strong: #4a4950;
+  --color-text: #f2f0eb;
+  --color-muted: #9a968f;
+  --color-subtle: #85817b;
+  --color-accent: var(--red);
+  --color-accent-hover: #ff3b40;
+  --color-accent-quiet: #2a1a1c;
+  --color-success: var(--yellow);
+  --color-danger: #ff6b6b;
+
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --radius-tag: 0;
+  --radius-card: 0;
+
+  color-scheme: dark;
+}
+
+/* Charcoal with a faint halftone, like the black of a printed comic page. */
+html.marvel body,
+.marvel.style-guide-look {
+  background:
+    radial-gradient(rgb(242 240 235 / 0.035) 1px, transparent 1.3px) 0 0 / 7px 7px,
+    var(--color-bg);
+}
+
+html.marvel {
+  overflow-x: clip;
+}
+
+html.marvel body {
+  overflow-x: clip;
+}
+
+.marvel ::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+.marvel :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.marvel a {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* Shared pieces: the loud headline, the yellow caption box, the logo's crossbar. */
+.marvel .m-display,
+.marvel h1,
+.marvel h2.m-big {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* ================= header: a HUD bar ================= */
+
+.marvel .site-head {
+  position: fixed;
+  inset: 0 0 auto;
+  top: 0;
+  z-index: 59;
+  display: block;
+  padding: 0;
+  pointer-events: auto;
+  transition:
+    translate 0.4s var(--ease-out),
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.marvel .site-head > nav {
+  height: 72px;
+  max-width: none;
+  width: 100%;
+  padding: 0 32px;
+  gap: 28px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.marvel .site-head > nav > a:first-child {
+  gap: 10px;
+  padding: 0;
+  font: 600 14px var(--font-sans);
+  text-decoration: none;
+}
+
+.marvel .site-head > nav > a:first-child svg {
+  width: 28px;
+  height: 28px;
+  transition: rotate 0.5s var(--ease-back);
+}
+
+.marvel .site-head > nav > a:first-child:hover svg {
+  rotate: -8deg;
+}
+
+.marvel .site-head > nav > span[aria-hidden] {
+  display: none;
+}
+
+.marvel .site-head > nav > ul {
+  margin-left: auto;
+  gap: 28px;
+  font: 14px var(--font-sans);
+}
+
+.marvel .site-head > nav > ul a,
+.marvel .site-head .nav-more-trigger {
+  padding: 0 0 3px;
+  border-radius: 0;
+  color: var(--color-muted);
+  font: 14px var(--font-sans);
+  background: linear-gradient(var(--red), var(--red)) left bottom / 0 2px no-repeat;
+  transition:
+    background-size 0.3s var(--ease-out),
+    color 0.2s;
+}
+
+.marvel .site-head > nav > ul a:hover,
+.marvel .site-head .nav-more-trigger:hover {
+  color: var(--color-text);
+  background-color: transparent;
+  background-size: 100% 2px;
+}
+
+.marvel .nav-more-menu {
+  border: 2px solid var(--color-text);
+  background: var(--panel);
+  box-shadow: 6px 6px 0 var(--red);
+  font: 14px var(--font-sans);
+}
+
+.marvel .nav-more-menu a:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+/* The palette button: a ring that turns yellow and spins a little. */
+.marvel .site-head button[popovertarget='look-picker'] {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    rotate 0.5s var(--ease-back);
+}
+
+.marvel .site-head button[popovertarget='look-picker']:hover {
+  color: var(--yellow);
+  border-color: var(--yellow);
+  background: none;
+  rotate: 30deg;
+}
+
+/* Scrolled: a frosted charcoal bar with a red hairline. Hidden while reading down. */
+.marvel .site-head.scrolled {
+  background: rgb(23 23 27 / 0.82);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: inset 0 -1px 0 rgb(230 36 41 / 0.55);
+}
+
+.marvel .site-head.hide {
+  translate: 0 -100%;
+}
+
+/* Inner pages start below the fixed bar; the homepage hero runs underneath it. */
+.marvel main#main {
+  padding-top: calc(72px + 4rem);
+}
+
+.marvel main#main:has(> .hero) {
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+
+/* ================= reading progress: a red line on top ================= */
+
+@supports (animation-timeline: scroll()) {
+  html.marvel body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--red);
+    z-index: 60;
+    transform-origin: left;
+    animation: m-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes m-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ================= hero ================= */
+
+.marvel .hero {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  grid-template-rows: 1fr auto auto auto auto;
+  gap: 0 48px;
+  align-items: end;
+  padding: 0 32px 40px;
+}
+
+.marvel .hero canvas.suit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+}
+
+.marvel .hero > img {
+  display: none;
+}
+
+.marvel .hero-copy {
+  display: contents;
+}
+
+/* The status line becomes the label above the name block. */
+.marvel .hero > p {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  align-self: end;
+  justify-self: start;
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel .hero > p > span {
+  display: none;
+}
+
+/* Wraps the name tightly, like a logo block. */
+.marvel .hero-name {
+  grid-column: 1;
+  grid-row: 4 / 6;
+  align-self: end;
+  justify-self: start;
+  margin: 0;
+  padding: 0.05em 0.1em 0.01em;
+  background: var(--red);
+  color: #fff;
+  font: clamp(44px, 6.4vw, 124px) / 1 var(--font-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The pitch sits opposite the name, so the right of the hero isn't empty. */
+.marvel .hero-lead {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(18px, 1.35vw, 22px);
+  line-height: 1.45;
+}
+
+.marvel .hero-proof {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.marvel .hero-actions {
+  grid-column: 2;
+  grid-row: 4;
+  margin-top: 24px;
+  gap: 20px;
+}
+
+.marvel .hero-socials {
+  grid-column: 2;
+  grid-row: 5;
+  margin-top: 16px;
+  font: 14px var(--font-sans);
+}
+
+.marvel .hero-actions a {
+  padding: 12px 24px;
+  font-size: 14px;
+}
+
+.marvel .hero-socials a {
+  text-decoration: none;
+}
+
+.marvel .hero-actions a:first-child {
+  color: #fff;
+}
+
+.marvel .hero-actions a:first-child:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.marvel .hero-actions a + a {
+  padding: 0;
+  border: 0;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.marvel .hero-actions a + a:hover {
+  color: var(--color-text);
+}
+
+.marvel .hero .hint {
+  position: absolute;
+  right: 32px;
+  top: 40%;
+  color: var(--color-muted);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 0.6s;
+}
+
+.marvel .hero .hint.gone {
+  opacity: 0;
+}
+
+/* Hero settles in as the intro clears. */
+.marvel .hero.enter canvas.suit {
+  animation: m-settle 1.6s var(--ease-out) both;
+}
+
+.marvel .hero.enter .hero-name {
+  animation: m-rise 1s var(--ease-out) 0.2s both;
+}
+
+.marvel .hero.enter > p {
+  animation: m-rise 1s var(--ease-out) 0.08s both;
+}
+
+.marvel .hero.enter :is(.hero-lead, .hero-proof, .hero-actions, .hero-socials) {
+  animation: m-fade-up 1.1s var(--ease-out) 0.5s both;
+}
+
+@keyframes m-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes m-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+/* ================= homepage sections ================= */
+
+.marvel #main:has(> .hero) > section {
+  padding: 96px max(32px, (100% - 1440px) / 2) 120px;
+  border-top: 1px solid var(--line);
+}
+
+.marvel #main:has(> .hero) > section#work {
+  border-top: 0;
+}
+
+/* Kickers: the yellow caption box over a section. */
+.marvel #main:has(> .hero) > :is(#work, #experience, #skills)::before,
+.marvel .m-kicker {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 3px 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel #main:has(> .hero) > #work::before {
+  content: 'Mission log';
+}
+
+.marvel #main:has(> .hero) > #experience::before {
+  content: 'Origin story';
+}
+
+.marvel #main:has(> .hero) > #skills::before {
+  content: 'Abilities';
+}
+
+/* Section heads: the label becomes the headline. */
+.marvel #main > section > div:first-child {
+  align-items: end;
+  padding: 0;
+  border: 0;
+}
+
+.marvel #main > section > div:first-child > h2 {
+  margin: 0;
+  color: var(--color-text);
+  font: clamp(48px, 6.6vw, 128px) / 0.9 var(--font-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* The logo's crossbar, under the heading. */
+.marvel #main > section > div:first-child > h2::after {
+  content: '';
+  display: block;
+  width: 0.9em;
+  height: 0.09em;
+  margin-top: 0.14em;
+  background: var(--red);
+  border-radius: 99px;
+  transform-origin: left;
+}
+
+.marvel #main > section > div:first-child > a {
+  color: var(--color-muted);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 1.2vw;
+}
+
+.marvel #main > section > div:first-child > a:hover {
+  color: var(--yellow);
+}
+
+/* "Selected work": two lines, the first in red. */
+.marvel #main > section > div:first-child > #work-heading {
+  width: min-content;
+  font-size: clamp(56px, 9vw, 176px);
+  line-height: 0.88;
+}
+
+.marvel #main > section > div:first-child > #work-heading::first-line {
+  color: var(--red);
+}
+
+.marvel #main > section > div:first-child > #work-heading::after {
+  display: none;
+}
+
+.marvel #main > section > div:first-child + div {
+  margin-top: 48px;
+}
+
+/* ---------- project cards: comic pages with a HUD frame ---------- */
+
+.marvel .project-card {
+  position: relative;
+  gap: 0;
+  padding: 14px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+  transform-origin: center bottom;
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s,
+    rotate 0.6s var(--ease-out);
+}
+
+.marvel .project-card:hover {
+  translate: -4px -4px;
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.marvel .project-card > div:nth-child(2) > p:first-child {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  z-index: 1;
+  padding: 4px 10px;
+  border: 3px solid #000;
+  background: var(--yellow);
+  color: #000;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.marvel .project-card > div:nth-child(2) {
+  padding: 16px 4px 4px;
+}
+
+.marvel .project-card h3 {
+  margin: 0;
+  font: 40px / 1 var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.marvel .project-card h3 a {
+  text-decoration: none;
+}
+
+/* The stacked cards are a third of the width; long titles drop a size there. */
+.marvel #work .grid > :not(:first-child) h3 {
+  font-size: 30px;
+}
+
+.marvel .project-card h3 + p {
+  max-width: 46ch;
+  font-size: 14px;
+}
+
+/* On the homepage, metrics and stack belong to the case study; the card stays one panel. */
+.marvel #work .project-card > ul,
+.marvel #work .project-card > div:nth-child(3):not(:last-child) {
+  display: none;
+}
+
+.marvel .project-card > div:last-child {
+  padding: 16px 4px 4px;
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.marvel .project-card > div:last-child a:hover {
+  color: var(--yellow);
+}
+
+/* Covers: no rounding, a HUD bracket in each corner. */
+.marvel .project-card > div:first-child {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 0;
+}
+
+.marvel .project-card > div:first-child::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--red), var(--red)) top left / 18px 2px,
+    linear-gradient(var(--red), var(--red)) top left / 2px 18px,
+    linear-gradient(var(--red), var(--red)) top right / 18px 2px,
+    linear-gradient(var(--red), var(--red)) top right / 2px 18px,
+    linear-gradient(var(--red), var(--red)) bottom left / 18px 2px,
+    linear-gradient(var(--red), var(--red)) bottom left / 2px 18px,
+    linear-gradient(var(--red), var(--red)) bottom right / 18px 2px,
+    linear-gradient(var(--red), var(--red)) bottom right / 2px 18px;
+  background-repeat: no-repeat;
+}
+
+/* A cover with no screenshot keeps the default look's skeleton, a browser window or a
+   phone, inked like a comic panel: white outline on an ink screen, red headline bar,
+   a red, yellow and grey set of window dots. */
+.marvel .cover-skeleton {
+  background:
+    radial-gradient(rgb(242 240 235 / 0.07) 1.2px, transparent 1.5px) 0 0 / 8px 8px,
+    #1e1e23;
+}
+
+.marvel .cover-skeleton > div {
+  border: 2px solid var(--color-text);
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.marvel .cover-skeleton > div > div:first-child {
+  border-color: var(--line);
+}
+
+.marvel .cover-skeleton > div > div:first-child > span:nth-child(1) {
+  background: var(--red);
+}
+
+.marvel .cover-skeleton > div > div:first-child > span:nth-child(2) {
+  background: var(--yellow);
+}
+
+.marvel .cover-skeleton span {
+  border-radius: 0;
+}
+
+.marvel .cover-skeleton .bg-border-strong {
+  background: var(--red);
+}
+
+.marvel .cover-skeleton .bg-border {
+  background: #3a3a42;
+}
+
+.marvel .cover-skeleton .bg-surface-2 {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #17171b;
+}
+
+/* The sweep is a band of red halftone passing over the screen, not a light glare. */
+.marvel .cover-skeleton::after {
+  background: radial-gradient(rgb(230 36 41 / 0.45) 1.3px, transparent 1.6px) 0 0 / 8px 8px;
+  mask: linear-gradient(100deg, transparent 35%, #000 50%, transparent 65%);
+}
+
+/* Client work gets a rubber stamp. */
+.marvel .cover-nda {
+  z-index: 2;
+  right: 32px;
+  bottom: 34px;
+  padding: 4px 10px;
+  border: 2px solid var(--red);
+  background: rgb(11 11 12 / 0.85);
+  color: var(--red);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  rotate: -6deg;
+}
+
+/* Featured work: one big page and a stack beside it. */
+.marvel #work .grid {
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  align-items: start;
+  perspective: 1400px;
+}
+
+.marvel #work .grid > :first-child {
+  grid-row: span 2;
+}
+
+/* ---------- experience: one panel per company ---------- */
+
+.marvel #experience > div:nth-child(2) > ol {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  align-items: start;
+  perspective: 1400px;
+}
+
+.marvel #experience > div:nth-child(2) > ol > li {
+  position: relative;
+  padding: 40px 28px 28px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s,
+    rotate 0.6s var(--ease-out);
+}
+
+.marvel #experience > div:nth-child(2) > ol > li:hover {
+  translate: -4px -4px;
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+/* Comic halftone fading in from the bottom-right corner of the first panel. */
+.marvel #experience > div:nth-child(2) > ol > li:first-child::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  height: 46%;
+  pointer-events: none;
+  background: radial-gradient(var(--red) 1.3px, transparent 1.6px) 0 0 / 8px 8px;
+  mask: linear-gradient(315deg, #000, transparent 70%);
+  opacity: 0.35;
+}
+
+.marvel #experience > div:nth-child(2) > ol > li > div:first-child {
+  display: block;
+}
+
+.marvel #experience > div:nth-child(2) > ol > li h3 {
+  font: 44px / 1 var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.marvel #experience > div:nth-child(2) > ol > li h3 a {
+  text-decoration: none;
+}
+
+.marvel #experience > div:nth-child(2) > ol > li > div:first-child > p {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  padding: 4px 10px;
+  border: 3px solid #000;
+  background: var(--yellow);
+  color: #000;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel #experience ol ol {
+  margin-top: 0;
+  gap: 0;
+  border: 0;
+}
+
+.marvel #experience ol ol > li {
+  margin-top: 32px;
+  padding: 24px 0 0;
+  border-top: 2px dashed var(--line);
+}
+
+.marvel #experience ol ol > li > span[aria-hidden] {
+  display: none;
+}
+
+.marvel #experience h4 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.marvel #experience h4 + p {
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.marvel #experience ol ol ul:not(:has(.tag)) {
+  display: grid;
+  gap: 6px;
+  max-width: 70ch;
+  padding-left: 18px;
+  color: #c9c6c0;
+  font-size: 15px;
+  list-style: square;
+}
+
+.marvel #experience ol ol ul:not(:has(.tag)) li::marker {
+  color: var(--red);
+}
+
+.marvel .tag {
+  padding: 2px 8px;
+  border-color: var(--line);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* ---------- skills: a grid of boxes that turn red ---------- */
+
+.marvel #skills dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-left: 3px solid var(--color-text);
+  border-top: 3px solid var(--color-text);
+}
+
+.marvel #skills dl > div {
+  display: block;
+  padding: 24px;
+  border-right: 3px solid var(--color-text);
+  border-bottom: 3px solid var(--color-text);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.marvel #skills dl > div:hover {
+  background: var(--red);
+}
+
+.marvel #skills dt {
+  width: auto;
+  padding: 0;
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel #skills dl > div:hover dt {
+  color: var(--ink);
+}
+
+.marvel #skills dd ul {
+  display: block;
+  margin-top: 12px;
+  font: 26px / 1.15 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.marvel #skills dd li {
+  display: inline;
+}
+
+.marvel #skills dd li + li::before {
+  content: ' · ';
+}
+
+.marvel #skills dd li:nth-child(n + 5) {
+  color: var(--color-muted);
+}
+
+.marvel #skills dl > div:hover dd li:nth-child(n + 5) {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.marvel #skills .tag {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* ---------- contact: the red band ---------- */
+
+.marvel #main:has(> .hero) > section#contact {
+  position: relative;
+  overflow: hidden;
+  padding-top: 120px;
+  padding-bottom: 96px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  perspective: 1400px;
+}
+
+.marvel #contact::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 55%;
+  pointer-events: none;
+  background: radial-gradient(var(--ink) 1.6px, transparent 1.9px) 0 0 / 10px 10px;
+  mask: linear-gradient(270deg, #000, transparent);
+  opacity: 0.5;
+}
+
+.marvel #contact > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The heading reads "Contact" to a screen reader and "Assemble." on screen. */
+.marvel #main > section > div:first-child > #contact-heading {
+  font-size: 0;
+}
+
+.marvel #main > section > div:first-child > #contact-heading::before {
+  content: 'Contact';
+  display: block;
+  margin-bottom: 16px;
+  color: rgb(255 255 255 / 0.8);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel #main > section > div:first-child > #contact-heading::after {
+  content: 'Assemble.' / '';
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  color: #fff;
+  font: clamp(56px, 9vw, 176px) / 0.9 var(--font-display);
+  text-transform: uppercase;
+  /* Extruded lettering, the same depth as the logo in the intro. */
+  text-shadow:
+    1px 1px 0 #c41e23,
+    2px 2px 0 #b31b20,
+    3px 3px 0 #a3181c,
+    4px 4px 0 #921519,
+    5px 5px 0 #821216,
+    6px 6px 0 #711013,
+    7px 7px 0 #610d10,
+    8px 8px 0 #510a0d,
+    14px 18px 24px rgb(0 0 0 / 0.25);
+  transform-origin: center bottom;
+}
+
+.marvel #contact > div:first-child + div {
+  margin-top: 24px;
+}
+
+/* Terminal-style email: "> ping you@…", typed out, with a blinking caret. */
+.marvel #contact .contact-block > p:first-child {
+  font-size: 0;
+}
+
+.marvel .contact-email {
+  display: inline-flex;
+  align-items: center;
+  margin-left: -8px;
+  padding: 4px 8px;
+  color: #fff;
+  font: 500 clamp(18px, 2.6vw, 36px) var(--font-mono);
+  text-decoration: none;
+}
+
+.marvel .contact-email:hover {
+  background: var(--ink);
+}
+
+.marvel .contact-email::before {
+  content: '> ping\a0';
+  opacity: 0.7;
+  white-space: pre;
+}
+
+.marvel .contact-email span {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marvel .contact-email::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.2em;
+  background: #fff;
+  animation: m-blink 1.1s steps(1) infinite;
+}
+
+@keyframes m-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.marvel #contact .contact-block > p:nth-child(2) {
+  padding: 0;
+  background: none;
+  color: rgb(255 255 255 / 0.85);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel #contact .contact-block > p:nth-child(2) > span {
+  display: none;
+}
+
+.marvel #contact .contact-block ul a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.marvel #contact .contact-block ul a:hover {
+  text-decoration: underline;
+}
+
+/* ================= footer ================= */
+
+.marvel .foot-default {
+  display: none;
+}
+
+.marvel .foot-marvel {
+  display: block;
+  position: relative;
+  padding: 72px max(32px, (100% - 1440px) / 2) 28px;
+}
+
+.marvel .site-foot {
+  position: relative;
+  border-color: var(--line);
+}
+
+.marvel .site-foot::before {
+  content: '';
+  position: absolute;
+  left: max(32px, (100% - 1440px) / 2);
+  top: -2px;
+  width: 72px;
+  height: 3px;
+  background: var(--red);
+}
+
+.marvel .foot-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.marvel .foot-brand .lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.marvel .foot-brand .lockup svg {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+
+.marvel .foot-brand .lockup b {
+  display: block;
+  max-width: 12ch;
+  font: 30px / 0.95 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.marvel .foot-brand .lockup small {
+  display: block;
+  margin-top: 6px;
+  color: var(--red);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.marvel .foot-brand p {
+  margin-top: 20px;
+  max-width: 34ch;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.marvel .foot-col h2 {
+  margin-bottom: 16px;
+  color: var(--yellow);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marvel .foot-col ul {
+  display: grid;
+  gap: 10px;
+}
+
+.marvel .foot-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.marvel .foot-col a span {
+  color: var(--color-muted);
+  transition:
+    translate 0.3s var(--ease-back),
+    color 0.2s;
+}
+
+.marvel .foot-col a:hover,
+.marvel .foot-col a:hover span {
+  color: var(--red);
+}
+
+.marvel .foot-col a:hover span {
+  translate: 3px -3px;
+}
+
+.marvel .foot-contact .foot-mail {
+  font: 500 15px var(--font-mono);
+  word-break: break-all;
+}
+
+.marvel .foot-contact > span {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.marvel .look-wide {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
+  cursor: pointer;
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.marvel .look-wide:hover {
+  translate: -3px -3px;
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.marvel .foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--color-muted);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel .foot-base a {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.marvel .foot-base a:hover {
+  color: var(--color-text);
+}
+
+.marvel .foot-base i {
+  font-style: normal;
+  transition: translate 0.3s var(--ease-back);
+}
+
+.marvel .foot-base a:hover i {
+  translate: 0 -4px;
+}
+
+/* Post-credits scene: for the ones who scroll to the very end. */
+.marvel .post-credits {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.marvel .post-credits summary {
+  display: inline-block;
+  padding: 6px 10px;
+  list-style: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: 11px var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.marvel .post-credits summary::-webkit-details-marker {
+  display: none;
+}
+
+.marvel .post-credits summary:hover {
+  color: var(--yellow);
+}
+
+.marvel .post-credits[open] .pc-open,
+.marvel .post-credits:not([open]) .pc-close {
+  display: none;
+}
+
+/* Padding, not margins: margins collapse in one step at the end of the slide. */
+.marvel .post-credits .pc-body {
+  padding: 14px 0 8px;
+}
+
+.marvel .post-credits p {
+  margin: 0 auto;
+  max-width: 46ch;
+  padding: 18px 22px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+  color: var(--color-text);
+  font: 22px / 1.2 var(--font-display);
+  text-transform: uppercase;
+}
+
+.marvel .post-credits p a {
+  color: var(--yellow);
+}
+
+/* ================= cursor: a HUD reticle =================
+   Mouse devices only (the class is added from script). */
+
+html.marvel.has-cursor,
+html.marvel.has-cursor * {
+  cursor: none !important;
+}
+
+.m-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.m-cursor i,
+.m-cursor b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: translate;
+}
+
+.m-cursor .dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--red);
+  transition: background-color 0.2s;
+}
+
+.m-cursor .ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgb(242 240 235 / 0.55);
+  border-radius: 50%;
+  transition:
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    margin 0.3s var(--ease-out),
+    border-radius 0.3s,
+    border-color 0.3s,
+    rotate 0.4s var(--ease-out),
+    opacity 0.2s;
+}
+
+.m-cursor .tag {
+  margin: 22px 0 0 22px;
+  padding: 2px 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 10px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* Locked on: the ring snaps into a rotated square. */
+.m-cursor.lock .ring {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 3px;
+  border-color: var(--red);
+  rotate: 45deg;
+}
+
+.m-cursor.lock .tag:not(:empty) {
+  opacity: 1;
+}
+
+.m-cursor.on-red .dot {
+  background: #fff;
+}
+
+.m-cursor.on-red .ring {
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+.m-cursor.on-red.lock .ring {
+  border-color: #fff;
+}
+
+.m-cursor.out .dot,
+.m-cursor.out .ring {
+  opacity: 0;
+}
+
+/* ================= intro =================
+   `html.intro` is set before first paint by the script in the root layout, so the page
+   is covered from the very first frame. If the intro script never arrives, the cover
+   fades out by itself after a few seconds. */
+
+html.marvel.intro {
+  overflow: hidden;
+}
+
+html.marvel.intro body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--color-bg);
+  animation: m-cover-fallback 0.4s 4s both;
+  pointer-events: none;
+}
+
+/* Once the halftone has flooded the screen, the hero underneath can show through. */
+html.marvel.intro.intro-clear body::after {
+  display: none;
+}
+
+@keyframes m-cover-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.m-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.m-loader .stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.m-loader svg {
+  width: clamp(64px, 6vw, 96px);
+  height: auto;
+  aspect-ratio: 93 / 94;
+  overflow: visible;
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m-loader .bar {
+  stroke: var(--red);
+}
+
+.m-loader .stroke {
+  stroke: currentColor;
+}
+
+.m-loader .face path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* The extruded side: copies of the mark stacked down and to the right, darker. */
+.m-loader .depth g {
+  opacity: 0;
+}
+
+.m-loader .depth .stroke {
+  stroke: #2b2b30;
+}
+
+.m-loader .depth g:nth-child(n + 5) .stroke {
+  stroke: #3d3d43;
+}
+
+.m-loader .depth g:nth-child(7) .stroke {
+  stroke: #55555c;
+}
+
+.m-loader .depth .bar {
+  stroke: #7d1417;
+}
+
+.m-loader .depth g:nth-child(7) .bar {
+  stroke: #a51b1f;
+}
+
+/* Comic speed lines, burst once when the crossbar lands. */
+.m-loader .lines {
+  position: absolute;
+  inset: -30%;
+  opacity: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0 3.2deg,
+    rgb(242 240 235 / 0.14) 3.2deg 4deg
+  );
+  mask: radial-gradient(circle, transparent 9%, #000 22%, transparent 58%);
+}
+
+.m-loader canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= scroll-driven motion =================
+   Runs off the main thread; transforms and opacity only. Browsers without view
+   timelines show everything in place. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Leaving the hero, the name block tips back into the screen. */
+    .marvel .hero {
+      view-timeline-name: --hero;
+    }
+
+    .marvel .hero :is(.hero-name, .hero-lead, .hero-proof, .hero-actions, .hero-socials),
+    .marvel .hero > p {
+      animation: m-title-out linear both;
+      animation-timeline: --hero;
+      animation-range: exit 15% exit 60%;
+      transform-origin: center bottom;
+    }
+
+    .marvel #main > section > div:first-child > h2,
+    .marvel #main:has(> .hero) > :is(#work, #experience, #skills)::before {
+      animation: m-head-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(160px, 60%);
+    }
+
+    .marvel #main > section > div:first-child > h2::after {
+      animation: m-grow linear both;
+      animation-timeline: view();
+      animation-range: entry min(160px, 10%) entry min(320px, 70%);
+    }
+
+    /* Pages tilt up from the table as they arrive, then lie back as you scroll past. */
+    .marvel #work .project-card {
+      animation:
+        m-page-in linear both,
+        m-page-out linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry min(160px, 60%),
+        exit 40% exit 100%;
+    }
+
+    .marvel #experience > div:nth-child(2) > ol > li {
+      animation:
+        m-swing-l linear both,
+        m-recede linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry min(160px, 60%),
+        exit 40% exit 100%;
+      transform-origin: left center;
+    }
+
+    .marvel #experience > div:nth-child(2) > ol > li:nth-child(2) {
+      animation-name: m-swing-r, m-recede;
+      transform-origin: right center;
+    }
+
+    .marvel #skills dl > div {
+      animation: m-card-down linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(160px, 60%);
+      transform-origin: top;
+    }
+
+    .marvel #skills dl > div:nth-child(3n + 2) {
+      animation-range: entry min(40px, 2%) entry min(200px, 62%);
+    }
+
+    .marvel #skills dl > div:nth-child(3n) {
+      animation-range: entry min(80px, 5%) entry min(240px, 65%);
+    }
+
+    /* Flies forward out of the depth, like a title card. */
+    .marvel #main > section > div:first-child > #contact-heading::after {
+      animation: m-punch-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(160px, 60%);
+    }
+  }
+
+  /* The email types itself out once, when the script sees it scroll into view. Steps
+     match its length in a monospace face. Without the script it simply shows. */
+  .marvel .contact-email.typing span {
+    width: calc(var(--chars, 25) * 1ch);
+    animation: m-type 1.3s steps(var(--chars, 25)) 0.3s both;
+  }
+
+  /* The post-credits scene slides open and shut instead of snapping. */
+  .marvel .post-credits {
+    interpolate-size: allow-keywords;
+  }
+
+  .marvel .post-credits::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.5s var(--ease-out),
+      content-visibility 0.5s allow-discrete;
+  }
+
+  .marvel .post-credits[open]::details-content {
+    height: auto;
+  }
+
+  .marvel .post-credits[open] p {
+    animation: m-credits 0.5s var(--ease-out);
+  }
+}
+
+@keyframes m-type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes m-credits {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes m-title-out {
+  to {
+    transform: perspective(900px) rotateX(55deg) translateY(-40px);
+    opacity: 0;
+  }
+}
+
+@keyframes m-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px) skewY(3deg);
+  }
+}
+
+@keyframes m-page-in {
+  from {
+    transform: rotateX(38deg) translateY(80px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes m-page-out {
+  to {
+    transform: rotateX(24deg) translateY(-40px) scale(0.9);
+    opacity: 0.25;
+  }
+}
+
+@keyframes m-swing-l {
+  from {
+    opacity: 0;
+    transform: rotateY(24deg) translateX(-40px);
+  }
+}
+
+@keyframes m-swing-r {
+  from {
+    opacity: 0;
+    transform: rotateY(-24deg) translateX(40px);
+  }
+}
+
+@keyframes m-recede {
+  to {
+    opacity: 0.3;
+    transform: rotateX(16deg) translateY(-30px) scale(0.94);
+  }
+}
+
+@keyframes m-card-down {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-70deg);
+  }
+}
+
+@keyframes m-punch-in {
+  from {
+    opacity: 0;
+    transform: rotateX(65deg) translateZ(-260px) translateY(80px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-loader,
+  html.marvel.intro body::after {
+    display: none;
+  }
+
+  .marvel .contact-email::after {
+    animation: none;
+  }
+}
+
+/* ================= small screens ================= */
+
+@media (max-width: 900px) {
+  .marvel #skills dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .marvel #experience > div:nth-child(2) > ol {
+    grid-template-columns: 1fr;
+  }
+
+  .marvel .foot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .marvel .site-head > nav {
+    padding: 0 16px;
+    gap: 14px;
+  }
+
+  .marvel .site-head > nav > ul {
+    gap: 14px;
+  }
+
+  .marvel .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto auto auto auto auto;
+    padding: 0 16px 32px;
+  }
+
+  .marvel .hero > p {
+    grid-row: 2;
+  }
+
+  .marvel .hero-name {
+    grid-row: 3;
+    white-space: normal;
+    font-size: 13vw;
+    line-height: 1.05;
+  }
+
+  .marvel .hero-lead {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 20px;
+  }
+
+  .marvel .hero-proof {
+    display: none;
+  }
+
+  .marvel .hero-actions {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .marvel .hero-socials {
+    grid-column: 1;
+    grid-row: 6;
+  }
+
+  .marvel .hero .hint {
+    display: none;
+  }
+
+  .marvel #main:has(> .hero) > section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .marvel #work .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marvel #work .grid > :first-child {
+    grid-row: auto;
+  }
+
+  .marvel #skills dl {
+    grid-template-columns: 1fr;
+  }
+
+  .marvel #experience > div:nth-child(2) > ol > li {
+    padding: 36px 18px 20px;
+  }
+
+  .marvel #experience > div:nth-child(2) > ol > li h3 {
+    font-size: 34px;
+  }
+
+  .marvel #main > section > div:first-child > h2 {
+    font-size: 13vw;
+  }
+
+  .marvel #main > section > div:first-child > #contact-heading::after {
+    font-size: 15vw;
+  }
+
+  .marvel .contact-email {
+    font-size: 4.4vw;
+  }
+
+  .marvel .foot-marvel {
+    padding: 56px 16px 24px;
+  }
+
+  .marvel .site-foot::before {
+    left: 16px;
+  }
+
+  .marvel .foot-grid {
+    gap: 32px;
+  }
+
+  .marvel .foot-brand,
+  .marvel .foot-contact {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ================= inner pages ================= */
+
+.marvel main#main:not(:has(> .hero)) {
+  max-width: 1440px;
+  padding-inline: 32px;
+  padding-bottom: 120px;
+}
+
+/* Page head: a yellow kicker, then the title in a red block. */
+.marvel .page-head {
+  max-width: none;
+  border: 0;
+  padding-bottom: 0;
+}
+
+.marvel .page-head[data-kicker]::before {
+  content: attr(data-kicker);
+  display: inline-block;
+  width: fit-content;
+  align-self: flex-start;
+  margin-bottom: 18px;
+  padding: 3px 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel .page-head h1 {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0;
+  padding: 0.04em 0.1em 0;
+  background: var(--red);
+  color: #fff;
+  font: clamp(56px, 8vw, 132px) / 1 var(--font-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  box-decoration-break: clone;
+}
+
+.marvel .page-lead {
+  margin-top: 28px;
+  max-width: 44ch;
+  color: var(--color-text);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.45;
+}
+
+/* Section heads on inner pages: the same headline, a size down. */
+.marvel #main:not(:has(> .hero)) > section > div:first-child > h2 {
+  font-size: clamp(40px, 4.6vw, 76px);
+}
+
+/* ---------- projects ---------- */
+
+.marvel .readouts {
+  gap: 10px;
+}
+
+.marvel .readouts > a {
+  position: relative;
+  gap: 6px;
+  padding: 20px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.marvel .readouts > a:hover {
+  translate: -3px -3px;
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.marvel .readouts > a > p:first-child {
+  font: 56px / 1 var(--font-display);
+}
+
+.marvel .readouts h2 {
+  color: var(--yellow);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marvel .filters {
+  border: 0;
+  gap: 10px;
+}
+
+.marvel .filters a {
+  padding: 8px 14px;
+  border: 2px solid var(--color-text);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.marvel .filters a:hover {
+  translate: -2px -2px;
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+.marvel .filters a[aria-current='page'] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.marvel .project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 10px;
+  /* Equal heights per row: a short card beside a tall one would leave a hole. The
+     links are pushed to the bottom edge, so they line up across the row. */
+  align-items: stretch;
+  perspective: 1400px;
+}
+
+.marvel .project-grid .project-card h3 {
+  font-size: 34px;
+}
+
+.marvel .project-grid .project-card > :nth-child(n + 3) {
+  margin-top: 16px;
+  padding-inline: 4px;
+}
+
+/* Metrics: small readouts with a red corner. */
+.marvel .metric-row {
+  gap: 10px;
+}
+
+.marvel .metric-row > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+}
+
+.marvel :is(.metric-row, .facts) > div::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 14px;
+  height: 14px;
+  border-left: 3px solid var(--red);
+  border-top: 3px solid var(--red);
+}
+
+.marvel .metric-row > div > p:first-child {
+  order: 2;
+  color: var(--color-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.marvel .metric-row > div > p:nth-child(2) {
+  order: 1;
+  margin: 0;
+  font: 34px / 1.1 var(--font-display);
+}
+
+.marvel .metric-row > div > p:nth-child(3) {
+  order: 3;
+  max-width: 28ch;
+  color: var(--color-text);
+}
+
+/* ---------- case study ---------- */
+
+.marvel .case-head {
+  margin-top: 16px;
+}
+
+.marvel .facts {
+  gap: 10px;
+}
+
+.marvel .facts > div {
+  position: relative;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.marvel .facts dt {
+  color: var(--color-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marvel .facts dd {
+  color: var(--color-text);
+  font: 30px / 1.1 var(--font-display);
+  text-transform: capitalize;
+}
+
+/* The write-up: each heading is a yellow caption box. */
+.marvel .prose {
+  max-width: 72ch;
+}
+
+.marvel .prose h2 {
+  width: fit-content;
+  margin-top: 64px;
+  padding: 4px 10px;
+  border: 3px solid #000;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marvel .prose h2 + * {
+  margin-top: 20px;
+}
+
+.marvel .prose :is(p, li) {
+  color: var(--color-text);
+  font-size: 17px;
+}
+
+.marvel .prose li::marker {
+  color: var(--red);
+}
+
+/* A quoted line becomes a speech bubble. */
+.marvel .prose blockquote {
+  position: relative;
+  width: fit-content;
+  max-width: 34ch;
+  padding: 18px 26px;
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--red);
+  color: var(--ink);
+  font: 26px / 1.15 var(--font-display);
+  text-transform: uppercase;
+}
+
+.marvel .prose blockquote p {
+  color: inherit;
+  font: inherit;
+}
+
+.marvel .prose blockquote::after {
+  content: '';
+  position: absolute;
+  left: 44px;
+  bottom: -14px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: skewX(-20deg) rotate(45deg);
+}
+
+.marvel .prose code {
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.marvel .case-stack {
+  border-color: var(--line);
+}
+
+.marvel .case-stack > p:first-child,
+.marvel #main > p:first-child {
+  color: var(--color-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel #main > p:first-child a {
+  text-decoration: none;
+}
+
+.marvel #main > p:first-child a::before {
+  content: '← ';
+  color: var(--red);
+}
+
+/* ---------- about ---------- */
+
+/* The comic portrait, taped up beside the story. */
+.marvel .about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 620px);
+  column-gap: 64px;
+}
+
+.marvel .about-intro::before,
+.marvel .about-intro > h1 {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.marvel .about-intro::after {
+  content: '';
+  grid-column: 1;
+  grid-row: 3;
+  align-self: start;
+  aspect-ratio: 1;
+  margin-top: 48px;
+  border: 12px solid var(--panel);
+  outline: 3px solid var(--color-text);
+  background: url('/looks/marvel/comic.webp') 50% 30% / cover;
+  rotate: -2deg;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.marvel .about-intro > div {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: 48px;
+  color: var(--color-text);
+  font-size: 17px;
+}
+
+/* The work I'm proudest of gets pulled out. */
+.marvel .about-intro > div > p:nth-child(3) {
+  padding: 20px 24px;
+  border-left: 6px solid var(--red);
+  background: var(--panel);
+  font: 26px / 1.15 var(--font-display);
+  text-transform: uppercase;
+}
+
+.marvel #main:not(:has(> .hero)) #experience > div:nth-child(2) > div {
+  gap: 10px;
+}
+
+.marvel #main:not(:has(> .hero)) #experience > div:nth-child(2) > div > div {
+  padding: 28px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+}
+
+.marvel #main:not(:has(> .hero)) #experience h3 {
+  font: 36px / 1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.marvel #main:not(:has(> .hero)) #experience ul:not(:has(.tag)) {
+  list-style: square;
+  padding-left: 18px;
+  color: var(--color-text);
+}
+
+.marvel #main:not(:has(> .hero)) #experience li::marker {
+  color: var(--red);
+}
+
+.marvel #skills dd {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.marvel #skills dd > p {
+  margin-top: 10px;
+  color: var(--color-muted);
+  font: 14px / 1.5 var(--font-sans);
+}
+
+.marvel #skills dl > div:hover dd > p {
+  color: #fff;
+}
+
+.marvel :is(#education, #certifications) > div:nth-child(2) > ul {
+  gap: 0;
+  max-width: 900px;
+  padding: 8px 28px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+}
+
+.marvel :is(#education, #certifications) li {
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.marvel :is(#education, #certifications) li:last-child {
+  border: 0;
+}
+
+.marvel :is(#education, #certifications) li .font-mono {
+  color: var(--color-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel .faq {
+  gap: 0;
+}
+
+.marvel .faq > div {
+  max-width: 900px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.marvel .faq dt {
+  font: 28px / 1.1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.marvel .faq dd {
+  margin-top: 12px;
+  color: var(--color-text);
+}
+
+/* ---------- contact: the red page ---------- */
+
+html.marvel body:has(.contact-page) {
+  background:
+    radial-gradient(rgb(11 11 12 / 0.14) 1.2px, transparent 1.5px) 0 0 / 9px 9px,
+    var(--red);
+}
+
+.marvel body:has(.contact-page) .site-head > nav > a:first-child svg {
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+.marvel body:has(.contact-page) .site-head > nav > ul a,
+.marvel body:has(.contact-page) .site-head .nav-more-trigger {
+  color: rgb(255 255 255 / 0.85);
+  background-image: linear-gradient(#fff, #fff);
+}
+
+.marvel body:has(.contact-page) .site-head button[popovertarget='look-picker'] {
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+
+.marvel body:has(.contact-page) .site-head.scrolled {
+  background: rgb(196 30 35 / 0.88);
+  box-shadow: inset 0 -1px 0 rgb(11 11 12 / 0.5);
+}
+
+html.marvel body:has(.contact-page)::before {
+  background: var(--ink);
+}
+
+.marvel body:has(.contact-page) .site-foot {
+  background: var(--red-deep);
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+.marvel body:has(.contact-page) .site-foot::before {
+  background: var(--ink);
+}
+
+.marvel
+  body:has(.contact-page)
+  :is(.foot-brand p, .foot-contact > span, .foot-base, .foot-base a, .post-credits summary) {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.marvel body:has(.contact-page) .foot-brand .lockup small {
+  color: var(--ink);
+}
+
+.marvel body:has(.contact-page) .foot-brand .lockup svg {
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--ink);
+}
+
+.marvel body:has(.contact-page) :is(.foot-col a:hover, .foot-col a:hover span) {
+  color: var(--ink);
+}
+
+.marvel body:has(.contact-page) .foot-base {
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.marvel body:has(.contact-page) .post-credits p {
+  background: var(--ink);
+}
+
+.marvel .contact-page {
+  color: #fff;
+}
+
+.marvel .contact-head > p:first-child {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 3px 8px;
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+/* "Assemble." on screen; the real heading stays as the line under it. */
+.marvel .contact-head h1 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: 500 clamp(20px, 1.8vw, 26px) / 1.35 var(--font-sans);
+  text-transform: none;
+}
+
+.marvel .contact-head h1::before {
+  content: 'Assemble.' / '';
+  display: block;
+  margin-bottom: 20px;
+  font: clamp(72px, 11vw, 190px) / 0.9 var(--font-display);
+  text-transform: uppercase;
+  text-shadow:
+    1px 1px 0 #c41e23,
+    2px 2px 0 #b31b20,
+    3px 3px 0 #a3181c,
+    4px 4px 0 #921519,
+    5px 5px 0 #821216,
+    6px 6px 0 #711013,
+    7px 7px 0 #610d10,
+    8px 8px 0 #510a0d,
+    14px 18px 24px rgb(0 0 0 / 0.25);
+}
+
+.marvel .contact-head > p:last-child {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.marvel .contact-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.marvel .contact-page .contact-block {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+.marvel .contact-page .contact-block > p:first-child,
+.marvel .terminal > p:first-child {
+  display: none;
+}
+
+.marvel .contact-page .contact-block > p:nth-child(2) {
+  font-size: 0;
+}
+
+.marvel .contact-page .contact-block > p:nth-child(3) {
+  padding: 0;
+  background: none;
+  color: rgb(255 255 255 / 0.85);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel .contact-page .contact-block > p:nth-child(3) > span {
+  display: none;
+}
+
+/* Socials as a ruled list. */
+.marvel .contact-page .contact-block ul {
+  display: grid;
+  gap: 0;
+  max-width: 460px;
+}
+
+.marvel .contact-page .contact-block li a {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 2px solid rgb(255 255 255 / 0.4);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    padding 0.25s var(--ease-out),
+    border-color 0.2s;
+}
+
+.marvel .contact-page .contact-block li a:hover {
+  padding-left: 10px;
+  border-color: #fff;
+}
+
+/* The form: a terminal window. */
+.marvel .terminal {
+  position: relative;
+  padding: 56px 28px 28px;
+  border: 0;
+  background: var(--ink);
+  box-shadow: 10px 10px 0 rgb(0 0 0 / 0.35);
+}
+
+.marvel .terminal::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow:
+    18px 0 0 #3a3a40,
+    36px 0 0 #3a3a40;
+}
+
+.marvel .terminal::after {
+  content: 'send_message.sh';
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  color: var(--color-muted);
+  font: 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marvel .terminal > p:nth-child(2),
+.marvel .terminal label {
+  color: var(--color-muted);
+}
+
+.marvel .terminal :is(input, textarea) {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid #3a3a40;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font: 15px var(--font-mono);
+}
+
+.marvel .terminal :is(input, textarea):focus-visible {
+  outline: 0;
+  border-color: var(--red);
+}
+
+.marvel .terminal button[type='submit'] {
+  color: #fff;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.marvel .terminal button[type='submit']:hover {
+  translate: -3px -3px;
+  box-shadow: 6px 6px 0 #fff;
+}
+
+/* ---------- resume ---------- */
+
+.marvel .resume-page {
+  max-width: 1000px !important;
+}
+
+.marvel .resume-page .page-head {
+  align-items: end;
+}
+
+.marvel .resume-page h1 {
+  font-size: clamp(40px, 5.4vw, 84px);
+}
+
+.marvel .resume-page .page-head > div > p {
+  margin-top: 20px;
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.marvel .resume-page .page-head > div > div {
+  margin-top: 16px;
+  color: var(--color-muted);
+}
+
+.marvel .btn-big {
+  padding: 16px 28px;
+  color: #fff;
+  font: 26px / 1 var(--font-display);
+  text-transform: uppercase;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.marvel .btn-big:hover {
+  translate: -3px -3px;
+  box-shadow: 9px 9px 0 var(--color-text);
+  background: var(--red);
+}
+
+.marvel .resume-page > section > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  color: var(--color-text);
+  font: 36px / 1 var(--font-display);
+  letter-spacing: 0;
+}
+
+.marvel .resume-page > section > p:first-child::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+
+.marvel .resume-page h3 {
+  font-size: 18px;
+}
+
+.marvel .resume-page ul.text-muted {
+  list-style: square;
+  padding-left: 18px;
+  color: var(--color-text);
+}
+
+.marvel .resume-page ul.text-muted li::marker {
+  color: var(--red);
+}
+
+.marvel .resume-page dt {
+  color: var(--yellow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- 404: the number turns to dust ---------- */
+
+.marvel .lost > p:first-child {
+  width: fit-content;
+  margin: 0;
+  color: var(--color-text);
+  font: clamp(160px, 24vw, 340px) / 0.85 var(--font-display);
+  letter-spacing: -0.01em;
+  /* Solid on the left, breaking into halftone dots on the right. */
+  mask:
+    linear-gradient(90deg, #000 30%, transparent 62%),
+    radial-gradient(#000 2.2px, transparent 2.6px) 0 0 / 9px 9px;
+}
+
+.marvel .lost h1 {
+  margin-top: 24px;
+  padding: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: clamp(44px, 5.4vw, 88px);
+}
+
+.marvel .lost > p:last-child {
+  margin-top: 20px;
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.marvel .routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+  max-width: 960px;
+}
+
+.marvel .routes > li {
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 3px solid var(--color-text);
+  background: var(--panel);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.marvel .routes > li:hover {
+  translate: -3px -3px;
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.marvel .routes > li > a {
+  width: auto;
+  font: 32px / 1 var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* The whole panel is the link. */
+.marvel .routes > li > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- inner-page motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .marvel .page-head[data-kicker]::before {
+    animation: m-slide-in 0.6s var(--ease-out) both;
+  }
+
+  .marvel .page-head h1 {
+    animation: m-rise 0.8s var(--ease-out) 0.1s both;
+  }
+
+  .marvel :is(.page-lead, .contact-head > p:last-child, .about-intro > div) {
+    animation: m-fade-up 0.8s var(--ease-out) 0.3s both;
+  }
+
+  .marvel .about-intro::after {
+    animation: m-pin 0.9s var(--ease-out) 0.15s both;
+  }
+
+  .marvel .terminal {
+    animation: m-swing-in 0.9s var(--ease-out) 0.2s both;
+    transform-origin: right center;
+  }
+
+  @supports (animation-timeline: view()) {
+    .marvel .project-grid .project-card {
+      animation:
+        m-page-in linear both,
+        m-card-pop 0.5s var(--ease-back) both;
+      animation-timeline: view(), auto;
+      animation-range:
+        entry 0% entry min(160px, 60%),
+        normal;
+    }
+
+    .marvel :is(.readouts > a, .faq > div, .routes > li, .resume-page > section, .prose h2) {
+      animation: m-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(160px, 60%);
+    }
+
+    .marvel .prose blockquote {
+      animation: m-pop linear both;
+      animation-timeline: view();
+      animation-range: entry min(80px, 5%) entry min(240px, 65%);
+      transform-origin: 20% 100%;
+    }
+
+    .marvel .about-intro > div > p:nth-child(3) {
+      animation: m-slam linear both;
+      animation-timeline: view();
+      animation-range: entry min(40px, 2%) entry min(200px, 62%);
+      transform-origin: left center;
+    }
+
+    .marvel #main:not(:has(> .hero)) > section > div:first-child > h2 {
+      animation: m-head-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(160px, 60%);
+    }
+  }
+}
+
+@keyframes m-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes m-pin {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(9deg) scale(1.05);
+  }
+}
+
+@keyframes m-swing-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-28deg) translateX(40px);
+  }
+}
+
+/* A filter brings a card back from display: none, which restarts this. */
+@keyframes m-card-pop {
+  from {
+    scale: 0.82;
+  }
+}
+
+@keyframes m-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes m-slam {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-35deg) translateX(-30px);
+  }
+}
+
+@media (max-width: 900px) {
+  .marvel .about-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .marvel .about-intro::after {
+    max-width: 320px;
+    width: 100%;
+  }
+
+  .marvel .about-intro > div {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .marvel .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .marvel main#main:not(:has(> .hero)) {
+    padding-inline: 16px;
+  }
+
+  .marvel .page-head:not(.contact-head, .lost) h1 {
+    font-size: 15vw;
+  }
+
+  .marvel .lost h1 {
+    font-size: 11vw;
+  }
+
+  .marvel .resume-page h1 {
+    font-size: 11vw;
+  }
+
+  .marvel .project-grid .project-card h3 {
+    font-size: 30px;
+  }
+}
+
+/* On a card, metrics sit side by side and drop their detail line. */
+.marvel .project-card .metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.marvel .project-card .metric-row > div {
+  min-width: 0;
+}
+
+.marvel .project-card .metric-row > div > p:nth-child(3) {
+  display: none;
+}
+
+.marvel .project-grid .project-card > :last-child {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.marvel .project-card .metric-row > div > p:nth-child(2) {
+  font-size: 26px;
+}
+
+.marvel .contact-page .contact-email {
+  font-size: clamp(16px, 1.8vw, 26px);
+}

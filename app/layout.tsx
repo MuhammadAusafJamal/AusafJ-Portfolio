@@ -10,6 +10,7 @@
  */
 import type { Metadata } from 'next';
 import {
+  Anton,
   Archivo,
   Atkinson_Hyperlegible,
   Familjen_Grotesk,
@@ -18,12 +19,14 @@ import {
   Geist_Mono,
   Hanken_Grotesk,
   Instrument_Serif,
+  JetBrains_Mono,
   Martian_Mono,
 } from 'next/font/google';
 import { LookPicker } from '@/components/look-picker';
+import { LookRuntime } from '@/components/look-runtime';
 import { ThemeProvider } from '@/components/theme-provider';
 import { getSite } from '@/lib/content';
-import { THEMES } from '@/lib/looks';
+import { DEFAULT_THEME, LOOK_STYLESHEETS, THEMES } from '@/lib/looks';
 import '@/styles/globals.css';
 
 const sans = Geist({
@@ -103,16 +106,49 @@ const blocksSans = Atkinson_Hyperlegible({
 });
 
 /**
+ * Suit Up. Anton for the loud lines, JetBrains Mono for captions; the body face is
+ * Hanken Grotesk, already loaded above for the console look. Not preloaded.
+ */
+const marvelDisplay = Anton({
+  variable: '--font-anton',
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+});
+
+const marvelMono = JetBrains_Mono({
+  variable: '--font-jetbrains',
+  weight: ['400', '500'],
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+});
+
+/**
  * `?theme=<id>` written into next-themes' storage before its own script reads it,
  * so a shared link opens in that look with no flash of the default. Unknown values
  * are ignored. It runs in <head>, ahead of the provider's script in <body>.
  *
  * The parameter is then dropped from the address bar. Left there, it wins again on
  * every reload or Back, so switching to the default with the toggle never sticks.
+ *
+ * The same script also:
+ * - forgets a stored look that has since been turned off, so that visitor gets the
+ *   default instead of a class nothing styles;
+ * - adds a look's own stylesheet when it has one, marked render-blocking so the
+ *   page never paints in the wrong look;
+ * - for Suit Up's first homepage visit in a session, sets `intro` on <html> so the
+ *   page is held under the intro from the first frame. Skipped for `#section`
+ *   links and reduced motion.
  */
-const THEME_FROM_QUERY = `try{var u=new URL(location.href),t=u.searchParams.get('theme');if(t!==null){if(${JSON.stringify(
+const THEME_FROM_QUERY = `try{var u=new URL(location.href),t=u.searchParams.get('theme'),T=${JSON.stringify(
   THEMES
-)}.indexOf(t)>-1)localStorage.setItem('theme',t);u.searchParams.delete('theme');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}`;
+)};if(t!==null){if(T.indexOf(t)>-1)localStorage.setItem('theme',t);u.searchParams.delete('theme');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}t=localStorage.getItem('theme');if(t!==null&&t!=='system'&&T.indexOf(t)<0){localStorage.removeItem('theme');t=null}t=t||${JSON.stringify(
+  DEFAULT_THEME
+)};var c=${JSON.stringify(
+  LOOK_STYLESHEETS
+)}[t];if(c){var l=document.createElement('link');l.rel='stylesheet';l.href=c;l.setAttribute('blocking','render');document.head.appendChild(l)}if(t==='marvel'&&location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('suit-intro')){document.documentElement.classList.add('intro');history.scrollRestoration='manual'}}catch(e){}`;
 
 /**
  * Read from `content/data/site.json` rather than written out here, so the name,
@@ -165,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${display.variable} ${consoleMono.variable} ${consoleSans.variable} ${risoSans.variable} ${risoMono.variable} ${blocksDisplay.variable} ${blocksSans.variable}`}
+      className={`${sans.variable} ${mono.variable} ${display.variable} ${consoleMono.variable} ${consoleSans.variable} ${risoSans.variable} ${risoMono.variable} ${blocksDisplay.variable} ${blocksSans.variable} ${marvelDisplay.variable} ${marvelMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -182,6 +218,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           {children}
           <LookPicker />
+          <LookRuntime />
         </ThemeProvider>
       </body>
     </html>

@@ -45,8 +45,11 @@ export default async function Resume() {
     <>
       <Nav name={site.name} />
 
-      <main id="main" className="mx-auto max-w-prose px-5 py-24 md:px-8">
-        <div className="flex flex-wrap items-start justify-between gap-6">
+      <main id="main" className="resume-page mx-auto max-w-prose px-5 py-24 md:px-8">
+        <div
+          className="page-head flex flex-wrap items-start justify-between gap-6"
+          data-kicker="Resume"
+        >
           <div>
             <h1 className="font-display text-2xl font-normal">{site.name}</h1>
             <p className="mt-1 text-muted">{site.positioning}</p>
@@ -65,7 +68,7 @@ export default async function Resume() {
             href={site.resumePath}
             target="_blank"
             rel="noreferrer"
-            className="rounded-card bg-accent px-6 py-3 font-mono text-xs font-semibold text-bg no-underline transition-colors duration-micro ease-standard hover:bg-accent-hover"
+            className="btn-big rounded-card bg-accent px-6 py-3 font-mono text-xs font-semibold text-bg no-underline transition-colors duration-micro ease-standard hover:bg-accent-hover"
           >
             Download PDF
           </a>

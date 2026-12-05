@@ -11,6 +11,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PROJECT_CATEGORY_LABELS } from '@/lib/project-categories';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { ArrowUpRight } from 'lucide-react';
 import { getProject, getProjects, getSite, getSocials } from '@/lib/content';
@@ -70,13 +71,16 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <Link href="/projects">Projects</Link>
         </p>
 
-        <header className="mt-8 flex flex-col gap-6 border-b border-border pb-12">
+        <header
+          className="page-head case-head mt-8 flex flex-col gap-6 border-b border-border pb-12"
+          data-kicker={data.categories.map((c) => PROJECT_CATEGORY_LABELS[c]).join(' · ')}
+        >
           <div>
             <h1 className="font-display text-3xl font-normal">{data.title}</h1>
-            <p className="mt-4 text-lg text-muted">{data.summary}</p>
+            <p className="page-lead mt-4 text-lg text-muted">{data.summary}</p>
           </div>
 
-          <dl className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-muted">
+          <dl className="facts flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-muted">
             <div className="flex gap-2">
               <dt className="text-subtle">Role</dt>
               <dd>{data.role}</dd>
@@ -129,7 +133,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <MDXRemote source={body} />
         </article>
 
-        <div className="mt-16 border-t border-border pt-8">
+        <div className="case-stack mt-16 border-t border-border pt-8">
           <p className="font-mono text-xs text-muted">Stack</p>
           <div className="mt-4">
             <TagList items={data.stack} />
