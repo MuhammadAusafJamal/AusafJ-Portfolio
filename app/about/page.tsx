@@ -66,7 +66,7 @@ export default async function About() {
       <Nav name={site.name} />
 
       <main id="main" className="mx-auto flex max-w-page flex-col gap-24 px-5 py-24 md:px-8">
-        <header className="max-w-prose">
+        <header className="page-head about-intro max-w-prose" data-kicker="Origin story">
           <h1 className="font-display text-3xl font-normal md:text-4xl">About</h1>
 
           <div className="mt-6 flex flex-col gap-4 text-muted">
@@ -95,6 +95,21 @@ export default async function About() {
               I finished a B.S. in Computer Science at the University of Karachi in December 2025.
               Outside client work I build in Three.js and deploy every one of them, which is a habit
               rather than a portfolio strategy: an unfinished scene teaches you nothing.
+            </p>
+            <p>
+              I contribute to open source now and then. In November 2026 two of my pull requests
+              were merged into Astryx, Meta&apos;s open-source design system: one cuts 4 KB of
+              JavaScript from first paint on pages that use its Selector, and one stops its bottom
+              sheet closing when a drag ends on the backdrop.
+            </p>
+            <p>
+              Most of my learning time now goes into AI. Madadgar runs an eight-agent pipeline that
+              turns a spoken request into a booking, and this site is built with Claude Code under
+              its own agent instructions. Right now I am going deeper into how LLMs work and into
+              retrieval (RAG), on top of Anthropic&apos;s Claude 101 and Claude Code in Action
+              certificates. I am open to AI engineering and forward-deployed roles as well as
+              software engineering ones. Forward-deployed work is building on a client&apos;s own
+              platform, which is what I have done at Technyx since 2024.
             </p>
           </div>
         </header>
@@ -196,7 +211,7 @@ export default async function About() {
         </Section>
 
         <Section id="faq" title="Questions I get asked">
-          <dl className="flex flex-col gap-8">
+          <dl className="faq flex flex-col gap-8">
             {FAQS.map((faq) => (
               <div key={faq.question} className="max-w-prose">
                 <dt className="font-semibold">{faq.question}</dt>

@@ -31,7 +31,7 @@ export default async function NotFound() {
       <Nav name={site.name} />
 
       <main id="main" className="mx-auto flex max-w-page flex-col gap-12 px-5 py-24 md:px-8">
-        <div>
+        <div className="page-head lost" data-kicker="Error · 404">
           <p className="font-mono text-xs tracking-wide text-subtle uppercase">404</p>
           <h1 className="mt-3 font-display text-3xl font-normal md:text-4xl">
             That page isn&rsquo;t here
@@ -43,7 +43,7 @@ export default async function NotFound() {
           </p>
         </div>
 
-        <ul className="flex flex-col gap-4">
+        <ul className="routes flex flex-col gap-4">
           {DESTINATIONS.map((destination) => (
             <li key={destination.href} className="flex flex-col gap-1 sm:flex-row sm:gap-6">
               <Link

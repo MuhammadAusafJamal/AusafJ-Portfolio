@@ -110,7 +110,7 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
   }
 
   return (
-    <header className="sticky top-4 z-40 flex w-full justify-center px-4 pointer-events-none">
+    <header className="site-head sticky top-4 z-40 flex w-full justify-center px-4 pointer-events-none">
       <nav
         aria-label="Primary navigation"
         className="pointer-events-auto flex h-11 max-w-fit items-center gap-2.5 sm:gap-3.5 rounded-full border border-border bg-surface/90 pl-4 pr-2.5 py-1.5 backdrop-blur-md transition-colors duration-standard"
@@ -121,7 +121,7 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
           aria-label={`${name} home`}
         >
           <Mark className="size-4 shrink-0" />
-          <span className="hidden sm:inline">{name}</span>
+          <span className="logo-name hidden sm:inline">{name}</span>
         </Link>
 
         <span className="h-3.5 w-px bg-border shrink-0" aria-hidden="true" />
