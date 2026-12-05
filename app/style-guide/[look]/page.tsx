@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { StyleGuide } from '@/components/style-guide';
-import { LOOKS } from '@/lib/looks';
+import { ENABLED_LOOKS as LOOKS } from '@/lib/looks';
 
 export const dynamicParams = false;
 
@@ -34,7 +34,10 @@ export default async function LookStyleGuidePage({ params }: Props) {
   if (look === undefined) notFound();
 
   return (
-    <div className={`${look.id} min-h-screen`}>
+    <div className={`${look.id} style-guide-look min-h-screen`}>
+      {/* A look with its own stylesheet only loads it while that look is on; this page
+          shows the look whatever the visitor has picked, so it asks for the file itself. */}
+      {'stylesheet' in look && <link rel="stylesheet" href={look.stylesheet} precedence="look" />}
       <StyleGuide look={look.id} />
       <p className="mx-auto max-w-page px-5 pb-24 font-mono text-sm md:px-8">
         <Link href="/style-guide">Default style guide</Link>

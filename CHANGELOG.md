@@ -10,7 +10,31 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **Suit Up, a new look** (`?theme=marvel`). A comic book with a HUD: charcoal paper with
+  a faint halftone, red and a yellow caption box, Anton headlines. The homepage opens with
+  the AJ mark drawing itself and a red halftone flood (once per visit, skipped on any key,
+  wheel or touch), then a WebGL hero that reveals a comic version of the photo under the
+  cursor. Panels swing in on scroll and tilt toward a reticle cursor. Every page has a
+  Suit Up version, including a red Contact page with a terminal-style form, and the look
+  has its own style guide at `/style-guide/marvel`.
+- **Looks can be turned on and off** in `lib/looks.ts` with `enabled`, and
+  `DEFAULT_THEME` sets what a first visit gets. With only one design left, the look
+  picker's buttons hide.
+
+### Changed
+
+- **Console, Riso and Signal Blocks are archived.** They leave the picker and
+  `?theme=` ignores them; a visitor who had one saved gets the default. Their CSS stays,
+  so each can come back with a one-word change.
+
+### Performance
+
+- Suit Up's stylesheet, script, fonts and hero images load only while the look is on. On
+  the default look this adds 0.6 KB of CSS, 0.4 KB of JS and 1.8 KB of HTML; LCP and CLS
+  under 4x CPU and Slow 4G match `main`. Scrolling the Suit Up homepage holds 60 fps at 4x
+  CPU.
 
 ## [0.13.0]—2026-12-03
 

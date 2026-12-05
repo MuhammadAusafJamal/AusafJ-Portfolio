@@ -32,13 +32,13 @@ export function Hero({ site, socials }: { site: Site; socials: Social[] }) {
 
       <StatusDot availability={site.availability} label={site.availabilityLabel} />
 
-      <div>
+      <div className="hero-copy">
         <h1 className="hero-name font-display text-3xl font-normal md:text-4xl">{site.name}</h1>
-        <p className="mt-4 text-lg text-muted md:text-xl">{site.positioning}</p>
-        <p className="mt-4 text-muted">{site.proof}</p>
+        <p className="hero-lead mt-4 text-lg text-muted md:text-xl">{site.positioning}</p>
+        <p className="hero-proof mt-4 text-muted">{site.proof}</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="hero-actions flex flex-wrap items-center gap-3">
         {hasResume && (
           <Button variant="primary" href={site.resumePath} external>
             Resume
@@ -53,7 +53,7 @@ export function Hero({ site, socials }: { site: Site; socials: Social[] }) {
       {/* Brand marks are deliberately absent. Lucide dropped them in v1, and a
           monochrome page reads better with the platform names set in mono than
           with two logos borrowed from someone else's brand guidelines. */}
-      <ul className="flex items-center gap-6 font-mono text-xs">
+      <ul className="hero-socials flex items-center gap-6 font-mono text-xs">
         {heroSocials.map((social) => (
           <li key={social.platform}>
             <a

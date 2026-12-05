@@ -715,18 +715,28 @@
   color: #ededef;
 }
 
+/* Suit Up keeps its CSS in its own file, loaded only while it is on, so its chip
+ * is coloured here. Anton downloads only when the picker opens. */
+.look-chip.marvel {
+  background: #e62429;
+  color: #fff;
+  font-family: var(--font-anton), Impact, sans-serif;
+}
+
 /* Mark the current look from the class next-themes writes on <html>. */
 :is(html.dark, html.light) .look-option[data-look='dark'],
 html.console .look-option[data-look='console'],
 html.riso .look-option[data-look='riso'],
-html.blocks .look-option[data-look='blocks'] {
+html.blocks .look-option[data-look='blocks'],
+html.marvel .look-option[data-look='marvel'] {
   border-color: var(--color-border-strong);
 }
 
 :is(html.dark, html.light) .look-option[data-look='dark'] .look-current,
 html.console .look-option[data-look='console'] .look-current,
 html.riso .look-option[data-look='riso'] .look-current,
-html.blocks .look-option[data-look='blocks'] .look-current {
+html.blocks .look-option[data-look='blocks'] .look-current,
+html.marvel .look-option[data-look='marvel'] .look-current {
   display: inline-flex;
 }
 

@@ -22,7 +22,7 @@ export function MetricRow({ metrics }: { metrics: readonly Metric[] }) {
   if (metrics.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-8">
+    <div className="metric-row flex flex-wrap gap-8">
       {metrics.map((metric) => (
         <MetricBadge key={metric.label} metric={metric} />
       ))}

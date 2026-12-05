@@ -10,11 +10,15 @@ import { StatusDot } from '@/components/ui/status-dot';
 
 export function Contact({ site, socials }: { site: Site; socials: Social[] }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="contact-block flex flex-col gap-6">
       <p className="text-lg">
         Reachable at{' '}
-        <a href={`mailto:${site.email}`} className="font-medium">
-          {site.email}
+        <a
+          href={`mailto:${site.email}`}
+          className="contact-email font-medium"
+          style={{ '--chars': site.email.length } as React.CSSProperties}
+        >
+          <span>{site.email}</span>
         </a>
         .
       </p>

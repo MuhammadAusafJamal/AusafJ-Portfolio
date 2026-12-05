@@ -71,14 +71,14 @@ export default async function Projects({
       <Nav name={site.name} />
 
       <main id="main" className="mx-auto max-w-page px-5 py-24 md:px-8">
-        <header className="border-b border-border pb-8">
+        <header className="page-head border-b border-border pb-8" data-kicker="Mission log">
           <h1 className="font-display text-3xl font-normal">Projects</h1>
-          <p className="mt-4 text-muted">
+          <p className="page-lead mt-4 text-muted">
             Each one below states the problem, the decision that mattered, and what it produced.
           </p>
         </header>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="readouts mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((c) => {
             const count = projects.filter((project) =>
               project.data.categories.includes(c.value)
@@ -99,10 +99,11 @@ export default async function Projects({
           })}
         </div>
 
-        <div className="mt-12 flex flex-wrap gap-2 border-t border-border pt-8">
+        <div className="filters mt-12 flex flex-wrap gap-2 border-t border-border pt-8">
           <Link
             href="/projects"
             scroll={false}
+            aria-current={category === undefined ? 'page' : undefined}
             className={clsx(
               'rounded-full border px-4 py-1.5 font-mono text-xs no-underline transition-colors duration-micro ease-standard',
               category === undefined
@@ -117,6 +118,7 @@ export default async function Projects({
               key={c.value}
               href={`/projects?category=${c.value}`}
               scroll={false}
+              aria-current={category === c.value ? 'page' : undefined}
               className={clsx(
                 'rounded-full border px-4 py-1.5 font-mono text-xs no-underline transition-colors duration-micro ease-standard',
                 category === c.value
@@ -129,7 +131,7 @@ export default async function Projects({
           ))}
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="project-grid mt-8 grid gap-6 lg:grid-cols-2">
           {filtered.map((project) => (
             <ProjectCard key={project.data.slug} project={project.data} />
           ))}
