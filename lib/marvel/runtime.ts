@@ -126,7 +126,8 @@ function cursor(signal: AbortSignal): Cleanup {
     if (tag!.textContent !== label) tag!.textContent = label;
     cur.classList.toggle(
       'on-red',
-      el.closest('#contact, .hero-name, .hero-actions a:first-child') !== null
+      el.closest('#contact, .hero-name, .hero-actions a:first-child, body:has(.contact-page)') !==
+        null
     );
   };
 
@@ -590,6 +591,10 @@ function suitUp(hero: HTMLElement, signal: AbortSignal): { sweep: () => void; st
     const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
+    // A phone in desktop-site mode asks for about 2000×4400. The GPU can hand back a
+    // smaller buffer, and drawing at the asked-for size then lands off-screen.
+    canvas.width = gl.drawingBufferWidth;
+    canvas.height = gl.drawingBufferHeight;
     makeTrails();
   };
 
