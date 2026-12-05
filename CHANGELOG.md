@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.14.2]—2026-12-06
+
 ### Fixed
 
 - **Suit Up cursor over white lettering.** On the red pages the white cursor vanished over
