@@ -10,6 +10,11 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Fixed
+
+- **Suit Up cursor over white lettering.** On the red pages the white cursor vanished over
+  white type such as "Assemble.". It now has a thin dark outline.
+
 ## [0.14.1]—2026-12-06
 
 ### Added
