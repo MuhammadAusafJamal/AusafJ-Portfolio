@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.14.0]—2026-12-05
+
 ### Added
 
 - **Suit Up, a new look** (`?theme=marvel`). A comic book with a HUD: charcoal paper with
