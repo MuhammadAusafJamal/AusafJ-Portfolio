@@ -10,6 +10,19 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Added
+
+- **A cover for the Meta Astryx case study**: the Astryx homepage, in place of the
+  skeleton.
+
+### Fixed
+
+- **Suit Up hero on tall screens.** A phone in desktop-site mode showed a dark hero with
+  only a sliver of the photo; the WebGL canvas now matches the buffer the GPU actually
+  gives it.
+- **Suit Up hero name between 721 and 1400 px wide.** It ran under the pitch column. It now
+  shrinks to fit its column on one line, and wraps only below about 960 px.
+
 ## [0.14.0]—2026-12-05
 
 ### Added
