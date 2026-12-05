@@ -1334,12 +1334,23 @@ html.marvel.has-cursor * {
   border-color: #fff;
 }
 
-/* The red pages carry white lettering too ("Assemble."), so a dark edge keeps the white
-   cursor visible over it. */
-.m-cursor.on-red :is(.dot, .ring) {
+/* The cursor crosses red type, red buttons, white lettering and the yellow tags, so
+   both parts carry their own edges instead of trusting the colour underneath: a dark
+   line either side of the ring, and a white then dark halo round the dot. */
+.m-cursor .ring {
   box-shadow:
     0 0 0 1px rgb(21 21 24 / 0.55),
     inset 0 0 0 1px rgb(21 21 24 / 0.55);
+}
+
+.m-cursor .dot {
+  box-shadow:
+    0 0 0 1.5px rgb(255 255 255 / 0.9),
+    0 0 0 2.5px rgb(21 21 24 / 0.6);
+}
+
+.m-cursor.on-red .dot {
+  box-shadow: 0 0 0 1.5px rgb(21 21 24 / 0.6);
 }
 
 .m-cursor.out .dot,
