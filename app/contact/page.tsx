@@ -32,8 +32,11 @@ export default async function Contact() {
     <>
       <Nav name={site.name} />
 
-      <main id="main" className="mx-auto flex max-w-page flex-col gap-12 px-5 py-24 md:px-8">
-        <header className="max-w-prose">
+      <main
+        id="main"
+        className="contact-page mx-auto flex max-w-page flex-col gap-12 px-5 py-24 md:px-8"
+      >
+        <header className="page-head contact-head max-w-prose">
           <p className="font-mono text-xs tracking-wide text-muted uppercase">Contact</p>
           <h1 className="mt-4 font-display text-3xl font-normal">
             Let&apos;s talk about a role or a project.
@@ -41,16 +44,20 @@ export default async function Contact() {
           <p className="mt-4 text-lg text-muted">{DESCRIPTION}</p>
         </header>
 
-        <div className="grid gap-6 xl:grid-cols-2">
-          <div className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6">
+        <div className="contact-grid grid gap-6 xl:grid-cols-2">
+          <div className="contact-block flex flex-col gap-6 rounded-card border border-border bg-surface p-6">
             <p className="font-mono text-xs tracking-wide text-muted uppercase">
               Contact information
             </p>
 
             <p className="text-lg">
               Reachable at{' '}
-              <a href={`mailto:${site.email}`} className="font-medium">
-                {site.email}
+              <a
+                href={`mailto:${site.email}`}
+                className="contact-email font-medium"
+                style={{ '--chars': site.email.length } as React.CSSProperties}
+              >
+                <span>{site.email}</span>
               </a>
               .
             </p>
@@ -68,7 +75,7 @@ export default async function Contact() {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6">
+          <div className="terminal flex flex-col gap-6 rounded-card border border-border bg-surface p-6">
             <p className="font-mono text-xs tracking-wide text-muted uppercase">Send a message</p>
             <p className="text-sm text-subtle">Or use the form. It reaches the same inbox.</p>
             <ContactForm />

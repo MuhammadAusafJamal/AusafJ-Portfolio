@@ -66,7 +66,7 @@ export default async function About() {
       <Nav name={site.name} />
 
       <main id="main" className="mx-auto flex max-w-page flex-col gap-24 px-5 py-24 md:px-8">
-        <header className="max-w-prose">
+        <header className="page-head about-intro max-w-prose" data-kicker="Origin story">
           <h1 className="font-display text-3xl font-normal md:text-4xl">About</h1>
 
           <div className="mt-6 flex flex-col gap-4 text-muted">
@@ -211,7 +211,7 @@ export default async function About() {
         </Section>
 
         <Section id="faq" title="Questions I get asked">
-          <dl className="flex flex-col gap-8">
+          <dl className="faq flex flex-col gap-8">
             {FAQS.map((faq) => (
               <div key={faq.question} className="max-w-prose">
                 <dt className="font-semibold">{faq.question}</dt>
