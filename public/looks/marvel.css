@@ -298,10 +298,12 @@ html.marvel body {
   padding: 0.05em 0.1em 0.01em;
   background: var(--red);
   color: #fff;
-  font: clamp(44px, 6.4vw, 124px) / 1 var(--font-display);
+  /* One line where the column allows: the name is about 10.2em wide, and the column is
+     the viewport less the padding, gap, pitch column and a scrollbar. */
+  font: clamp(44px, min(6.4vw, (100vw - 510px) / 10.2), 124px) / 1 var(--font-display);
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 /* The pitch sits opposite the name, so the right of the hero isn't empty. */
