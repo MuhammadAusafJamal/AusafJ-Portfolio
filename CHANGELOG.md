@@ -22,12 +22,24 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 - **Looks can be turned on and off** in `lib/looks.ts` with `enabled`, and
   `DEFAULT_THEME` sets what a first visit gets. With only one design left, the look
   picker's buttons hide.
+- **Meta Astryx case study** (`/projects/meta-astryx`). Two pull requests merged into Meta's
+  open-source design system in November 2026: the Selector's mobile bottom sheet now loads
+  on intent, taking 4 KB of gzip JavaScript off first paint, and a bottom sheet no longer
+  closes when a press starts inside it and ends on the backdrop. It replaces Madadgar among
+  the three featured projects on the homepage; Madadgar stays on `/projects`.
+- **AI on `/about`**: a paragraph on the AI work (Madadgar's agent pipeline, this site built
+  with Claude Code, learning LLMs and RAG), an open-source line, and two new FAQ answers.
 
 ### Changed
 
 - **Console, Riso and Signal Blocks are archived.** They leave the picker and
   `?theme=` ignores them; a visitor who had one saved gets the default. Their CSS stays,
   so each can come back with a one-word change.
+- **Open to AI and forward-deployed roles.** The availability line now reads "Open to SWE,
+  AI and forward-deployed roles, Karachi or remote", and the proof line ends "Now learning
+  LLMs and RAG."
+- **Skills:** Tooling becomes "AI & tooling", adding LLM agents, Claude Code, Claude API and
+  RAG.
 
 ### Performance
 

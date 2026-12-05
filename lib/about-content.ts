@@ -22,8 +22,8 @@ export const SKILL_GROUP_NOTES: Record<string, string> = {
   Backend:
     'Two stacks, both in production. Node and Express over MongoDB is where I started; ASP.NET Core with Sitecore followed in December 2024 on the tourism platform, and Umbraco in mid-2026.',
   Data: 'Relational schemas in SQL Server, document schemas in MongoDB. The PostgreSQL and PL/pgSQL come from a university distributed-database project, where the partitioning logic lives in the database instead of the application.',
-  Tooling:
-    'Azure App Service and CDN in production, with pipelines on Azure DevOps and GitHub Actions. Vitest on this site, Jest on client work.',
+  'AI & tooling':
+    "Madadgar's agent pipeline and this site, written with Claude Code, are where the AI work shows; LLMs and RAG are what I am learning now. In production: Azure App Service and CDN, with pipelines on Azure DevOps and GitHub Actions. Vitest on this site, Jest on client work.",
 };
 
 export type Faq = { question: string; answer: string };
@@ -60,8 +60,18 @@ export const FAQS: readonly Faq[] = [
       'Since July 2024 at Technyx Systems, starting as an intern and moving to full time in January 2025. Before that, three months on the server side at Square Tech in 2024. I finished a B.S. in Computer Science at the University of Karachi in December 2025.',
   },
   {
+    question: 'Have you contributed to open source?',
+    answer:
+      "Yes. Two of my pull requests are merged into Astryx, Meta's open-source design system, in November 2026. One loads the Selector's mobile bottom sheet only when it is about to open, which takes 4 KB of JavaScript off first paint. The other stops a bottom sheet closing when a press starts inside it and ends on the backdrop.",
+  },
+  {
+    question: 'Do you work with AI?',
+    answer:
+      'Yes, and most of my learning goes there now. Madadgar runs an eight-agent LLM pipeline from intake to booking, and this site is built with Claude Code. I am studying LLMs and retrieval-augmented generation (RAG), and I am open to AI engineering and forward-deployed roles.',
+  },
+  {
     question: 'Are you open to remote work?',
     answer:
-      'Yes, remote or in Karachi. I am open to software engineering roles now, and the fastest way to start a conversation is email.',
+      'Yes, remote or in Karachi. I am open to software engineering, AI engineering, and forward-deployed roles now, and the fastest way to start a conversation is email.',
   },
 ];
