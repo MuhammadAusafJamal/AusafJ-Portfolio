@@ -17,7 +17,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 - **Suit Up cursor over white lettering.** On the red pages the white cursor vanished over
   white type such as "Assemble.". It now has a thin dark outline.
 - **Sharper Meta Astryx cover.** Recaptured at twice the pixel density and saved at
-  1920×1080, so the small text no longer looks pixelated on the card.
+  1920×1080, so the small text no longer looks pixelated on the card. It also starts
+  below the Astryx nav bar, whose buttons were cut off at the card's edge.
 
 ## [0.14.1]—2026-12-06
 
