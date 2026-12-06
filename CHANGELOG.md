@@ -10,6 +10,12 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Fixed
+
+- **Suit Up hero: a grid of specks on the photo at rest.** Each halftone dot's centre stayed
+  half comic when nothing was moving, so bright and red-lit patches of the face showed a fixed
+  dot pattern. At rest the photo is now clean; the cursor and scroll effects are unchanged.
+
 ## [0.14.4]—2026-12-06
 
 ### Fixed
