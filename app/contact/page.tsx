@@ -50,7 +50,8 @@ export default async function Contact() {
               Contact information
             </p>
 
-            <p className="text-lg">
+            {/* The address is one long word; a 320px phone has to break it. */}
+            <p className="text-lg [overflow-wrap:anywhere]">
               Reachable at{' '}
               <a
                 href={`mailto:${site.email}`}
