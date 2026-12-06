@@ -10,6 +10,14 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Added
+
+- **A bubble pointing at the look picker.** On the default look, a visitor who scrolls most
+  of a screen or stays ten seconds sees "Psst — this site has another look. Want to see it?"
+  under the palette button. "Show me" opens Suit Up. "Maybe later", Esc or a tap outside
+  hides it until a later visit, where it shows once more and then stops. Anyone who has
+  been on Suit Up never sees it.
+
 ### Fixed
 
 - **Suit Up hero: a grid of specks on the photo at rest.** Each halftone dot's centre stayed
