@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.15.0]—2026-12-06
+
 ### Added
 
 - **A bubble pointing at the look picker.** On the default look, a visitor who scrolls most
