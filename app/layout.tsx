@@ -22,7 +22,7 @@ import {
   JetBrains_Mono,
   Martian_Mono,
 } from 'next/font/google';
-import { LookPicker } from '@/components/look-picker';
+import { LookNudge, LookPicker } from '@/components/look-picker';
 import { LookRuntime } from '@/components/look-runtime';
 import { ThemeProvider } from '@/components/theme-provider';
 import { getSite } from '@/lib/content';
@@ -218,6 +218,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           {children}
           <LookPicker />
+          <LookNudge />
           <LookRuntime />
         </ThemeProvider>
       </body>

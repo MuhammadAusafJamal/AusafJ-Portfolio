@@ -708,6 +708,64 @@
   background: rgb(0 0 0 / 0.45);
 }
 
+/* ---- Look nudge ----
+ * The "another look" bubble. `LookRuntime` opens it and sets `left`, `top`, and
+ * `--tail` from the palette button's position; these are the fallbacks. */
+.look-nudge {
+  position: fixed;
+  inset: auto;
+  top: 4.5rem;
+  right: 1rem;
+  width: min(17.5rem, calc(100vw - 2rem));
+  margin: 0;
+  overflow: visible;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+  transition:
+    opacity var(--duration-entrance) var(--ease-standard),
+    transform var(--duration-entrance) var(--ease-standard),
+    display var(--duration-entrance) allow-discrete,
+    overlay var(--duration-entrance) allow-discrete;
+}
+
+.look-nudge:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+}
+
+@starting-style {
+  .look-nudge:popover-open {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+}
+
+.look-nudge::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: var(--tail, calc(100% - 26px));
+  width: 12px;
+  height: 12px;
+  border-top: 1px solid var(--color-border-strong);
+  border-left: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  rotate: 45deg;
+}
+
+/* The palette icon gives a little wave while the bubble points at it. */
+html:has(.look-nudge:popover-open) .look-picker-trigger svg {
+  animation: look-wave 700ms var(--ease-standard) 2;
+}
+
+@keyframes look-wave {
+  25% {
+    rotate: -14deg;
+  }
+  75% {
+    rotate: 14deg;
+  }
+}
+
 /* The default look's chip. The other chips wear their look's own class, but the
  * default is `:root` itself, so its two colours are restated here. */
 .look-chip-default {
