@@ -75,3 +75,6 @@ export const THEMES: string[] = ['light', 'dark', ...ENABLED_LOOKS.map((look) =>
 export const LOOK_STYLESHEETS: Record<string, string> = Object.fromEntries(
   ENABLED_LOOKS.flatMap((look) => ('stylesheet' in look ? [[look.id, look.stylesheet]] : []))
 );
+
+/** The "another look" bubble's element id, shared by its markup and `LookRuntime`, which opens it. */
+export const LOOK_NUDGE_ID = 'look-nudge';

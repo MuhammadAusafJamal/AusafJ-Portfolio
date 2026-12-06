@@ -504,7 +504,9 @@ void main() {
   mat2 rot = mat2(.7071, -.7071, .7071, .7071);
   vec2 cell = fract(rot * px / 11.) - .5;
   float d = length(cell) * 1.42;
-  float k = smoothstep(d - .12, d + .12, m * 1.35);
+  // The last factor shuts the dots off at rest. Without it each dot's centre is still half
+  // comic when m is 0, and the photo wears a fixed grid of specks.
+  float k = smoothstep(d - .12, d + .12, m * 1.35) * smoothstep(0., .05, m);
   vec3 col = mix(ph, co, k);
   // A thin red ink edge where the two meet, only once a dot has some size: at a faint
   // trail or a slight scroll, tiny red-ringed dots across the photo read as grime.

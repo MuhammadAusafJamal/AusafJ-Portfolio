@@ -10,6 +10,22 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.15.0]—2026-12-06
+
+### Added
+
+- **A bubble pointing at the look picker.** On the default look, a visitor who scrolls most
+  of a screen or stays ten seconds sees "Psst — this site has another look. Want to see it?"
+  under the palette button. "Show me" opens Suit Up. "Maybe later", Esc or a tap outside
+  hides it until a later visit, where it shows once more and then stops. Anyone who has
+  been on Suit Up never sees it.
+
+### Fixed
+
+- **Suit Up hero: a grid of specks on the photo at rest.** Each halftone dot's centre stayed
+  half comic when nothing was moving, so bright and red-lit patches of the face showed a fixed
+  dot pattern. At rest the photo is now clean; the cursor and scroll effects are unchanged.
+
 ## [0.14.4]—2026-12-06
 
 ### Fixed

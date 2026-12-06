@@ -16,7 +16,7 @@
  */
 import { Check, Palette } from 'lucide-react';
 import { clsx } from 'clsx';
-import { ENABLED_LOOKS } from '@/lib/looks';
+import { ENABLED_LOOKS, LOOK_NUDGE_ID } from '@/lib/looks';
 
 export const LOOK_PICKER_ID = 'look-picker';
 
@@ -38,12 +38,48 @@ export function LookPickerButton({ className }: { className?: string }) {
       aria-label="Explore another look"
       title="Explore another look"
       className={clsx(
-        'grid size-7 cursor-pointer place-items-center rounded-full border border-transparent text-muted transition-colors duration-micro ease-standard hover:border-border hover:bg-surface-2 hover:text-text',
+        'look-picker-trigger grid size-7 cursor-pointer place-items-center rounded-full border border-transparent text-muted transition-colors duration-micro ease-standard hover:border-border hover:bg-surface-2 hover:text-text',
         className
       )}
     >
       <Palette size={16} aria-hidden />
     </button>
+  );
+}
+
+/**
+ * A speech bubble under the palette button that tells a default-look visitor the
+ * site has another look. `LookRuntime` decides when it opens. Closing is the
+ * browser's: Esc, a click outside, and "Maybe later" all do it.
+ */
+export function LookNudge() {
+  if (!HAS_LOOKS) return null;
+  return (
+    <div
+      popover="auto"
+      id={LOOK_NUDGE_ID}
+      role="dialog"
+      aria-label="Try the other look"
+      className="look-nudge rounded-card border border-border-strong bg-surface p-4 text-sm text-text"
+    >
+      <p>Psst — this site has another look. Want to see it?</p>
+      <div className="mt-3 flex items-center gap-2">
+        <a
+          href="?theme=marvel"
+          className="rounded-full bg-text px-3 py-1.5 font-mono text-xs text-bg no-underline"
+        >
+          Show me
+        </a>
+        <button
+          type="button"
+          popoverTarget={LOOK_NUDGE_ID}
+          popoverTargetAction="hide"
+          className="cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs text-muted hover:bg-surface-2 hover:text-text"
+        >
+          Maybe later
+        </button>
+      </div>
+    </div>
   );
 }
 
