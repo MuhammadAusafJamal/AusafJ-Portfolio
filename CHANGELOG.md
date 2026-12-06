@@ -10,6 +10,17 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Fixed
+
+- **Phones: the default look scrolled sideways on every page.** The floating nav was wider
+  than a 360 px screen (414 px). On phones it now uses tighter spacing and no divider lines,
+  and under 360 px "More" is an arrow alone. Desktop is unchanged.
+- **Suit Up experience panels.** The location and date caption covered the company name once
+  it wrapped to two lines, on phones and at 1024 px. It now sits above the name and pushes it
+  down.
+- **Style guide rows** wrap on phones instead of running off the screen, and the email on
+  `/contact` breaks at 320 px instead of overflowing.
+
 ## [0.14.3]—2026-12-06
 
 ### Fixed

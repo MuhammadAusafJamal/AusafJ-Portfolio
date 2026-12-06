@@ -305,7 +305,12 @@ function Section({
 }
 
 function Row({ children }: { children: React.ReactNode }) {
-  return <div className="flex items-center gap-4 border-b border-border py-3">{children}</div>;
+  // Wraps on a phone: the fixed-width swatch and token columns leave the note no room.
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border py-3">
+      {children}
+    </div>
+  );
 }
 
 export function StyleGuide({ look = 'default' }: { look?: 'default' | LookId }) {
@@ -338,20 +343,20 @@ export function StyleGuide({ look = 'default' }: { look?: 'default' | LookId }) 
                 <Mark className="size-8" />
                 <Mark className="size-4" />
               </span>
-              <span className="text-sm text-muted">
+              <span className="min-w-0 flex-1 basis-48 text-sm text-muted">
                 64 · 32 · 16px. On the site it is always the flat mark: the nav, the favicon, the
                 iOS icon and the corner of the share cards.
               </span>
             </Row>
             <Row>
               <code className="w-36 shrink-0 font-mono text-sm">#e62429</code>
-              <span className="text-sm text-muted">
+              <span className="min-w-0 flex-1 basis-48 text-sm text-muted">
                 Crossbar only. Never recolour it, never use the red for the line.
               </span>
             </Row>
             <Row>
               <code className="w-36 shrink-0 font-mono text-sm">Space Grotesk</code>
-              <span className="text-sm text-muted">
+              <span className="min-w-0 flex-1 basis-48 text-sm text-muted">
                 The wordmark in the full lockup, MUHAMMAD / AUSAF JAMAL with END TO END. Lockups and
                 the folded and deep versions live in the brand pack, not on the site.
               </span>
@@ -368,7 +373,7 @@ export function StyleGuide({ look = 'default' }: { look?: 'default' | LookId }) 
                   aria-hidden
                 />
                 <code className="w-36 shrink-0 font-mono text-sm">{c.name}</code>
-                <span className="text-sm text-muted">{c.note}</span>
+                <span className="min-w-0 flex-1 basis-48 text-sm text-muted">{c.note}</span>
               </Row>
             ))}
           </div>
@@ -413,7 +418,7 @@ export function StyleGuide({ look = 'default' }: { look?: 'default' | LookId }) 
                 <code className="w-24 shrink-0 font-mono text-sm">
                   {s.token} · {s.px}
                 </code>
-                <span className="text-sm text-muted">{s.use}</span>
+                <span className="min-w-0 flex-1 basis-48 text-sm text-muted">{s.use}</span>
               </Row>
             ))}
           </div>
@@ -440,7 +445,7 @@ export function StyleGuide({ look = 'default' }: { look?: 'default' | LookId }) 
               <Row key={m.token}>
                 <code className="w-52 shrink-0 font-mono text-sm">{m.token}</code>
                 <span className="w-16 shrink-0 font-mono text-sm text-subtle">{m.ms}</span>
-                <span className="text-sm text-muted">{m.use}</span>
+                <span className="min-w-0 flex-1 basis-48 text-sm text-muted">{m.use}</span>
               </Row>
             ))}
           </div>
