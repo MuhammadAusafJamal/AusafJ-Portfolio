@@ -113,25 +113,25 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
     <header className="site-head sticky top-4 z-40 flex w-full justify-center px-4 pointer-events-none">
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto flex h-11 max-w-fit items-center gap-2.5 sm:gap-3.5 rounded-full border border-border bg-surface/90 pl-4 pr-2.5 py-1.5 backdrop-blur-md transition-colors duration-standard"
+        className="pointer-events-auto flex h-11 max-w-fit items-center gap-1 sm:gap-3.5 rounded-full border border-border bg-surface/90 pl-2 sm:pl-4 pr-2.5 py-1.5 backdrop-blur-md transition-colors duration-standard"
       >
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-full px-2 py-1 font-mono text-xs font-medium no-underline text-text transition-colors duration-micro ease-standard hover:text-text"
+          className="flex items-center gap-2 rounded-full px-1 sm:px-2 py-1 font-mono text-xs font-medium no-underline text-text transition-colors duration-micro ease-standard hover:text-text"
           aria-label={`${name} home`}
         >
           <Mark className="size-4 shrink-0" />
           <span className="logo-name hidden sm:inline">{name}</span>
         </Link>
 
-        <span className="h-3.5 w-px bg-border shrink-0" aria-hidden="true" />
+        <span className="hidden sm:block h-3.5 w-px bg-border shrink-0" aria-hidden="true" />
 
-        <ul className="flex items-center gap-1 sm:gap-1.5 font-mono text-xs">
+        <ul className="flex items-center min-[360px]:gap-1 sm:gap-1.5 font-mono text-xs">
           {LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-full px-2.5 py-1 text-muted no-underline transition-colors duration-micro ease-standard hover:bg-surface-2/60 hover:text-text"
+                className="rounded-full px-1.5 sm:px-2.5 py-1 text-muted no-underline transition-colors duration-micro ease-standard hover:bg-surface-2/60 hover:text-text"
               >
                 {link.label}
               </Link>
@@ -143,9 +143,11 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
           <button
             popoverTarget="nav-more-floating"
             type="button"
-            className="nav-more-trigger flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs text-muted no-underline transition-colors duration-micro ease-standard hover:bg-surface-2/60 hover:text-text"
+            className="nav-more-trigger flex cursor-pointer items-center gap-1 rounded-full px-1.5 sm:px-2.5 py-1 font-mono text-xs text-muted no-underline transition-colors duration-micro ease-standard hover:bg-surface-2/60 hover:text-text"
+            aria-label="More pages"
           >
-            More
+            {/* Under 360px the arrow alone has to carry it, or the pill outgrows the screen. */}
+            <span className="max-[359px]:sr-only">More</span>
             <ChevronDown
               size={12}
               aria-hidden
@@ -170,7 +172,7 @@ export function Nav({ name, variant = 'floating' }: NavProps) {
           </ul>
         </div>
 
-        <span className="h-3.5 w-px bg-border shrink-0" aria-hidden="true" />
+        <span className="hidden sm:block h-3.5 w-px bg-border shrink-0" aria-hidden="true" />
 
         <LookPickerButton />
         <ThemeToggle className="size-7 rounded-full border border-transparent text-muted hover:border-border hover:bg-surface-2" />

@@ -733,8 +733,13 @@ html.marvel body {
   opacity: 0.35;
 }
 
+/* The caption comes after the name in the markup. It sits first, in the flow, so a
+   caption that wraps pushes the name down instead of covering it; the negative
+   margins put it back on the panel's corner (padding plus the 3px border). */
 .marvel #experience > div:nth-child(2) > ol > li > div:first-child {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .marvel #experience > div:nth-child(2) > ol > li h3 {
@@ -748,9 +753,8 @@ html.marvel body {
 }
 
 .marvel #experience > div:nth-child(2) > ol > li > div:first-child > p {
-  position: absolute;
-  top: -3px;
-  left: -3px;
+  order: -1;
+  margin: -43px 0 16px -31px;
   padding: 4px 10px;
   border: 3px solid #000;
   background: var(--yellow);
@@ -1767,6 +1771,10 @@ html.marvel.intro.intro-clear body::after {
 
   .marvel #experience > div:nth-child(2) > ol > li h3 {
     font-size: 34px;
+  }
+
+  .marvel #experience > div:nth-child(2) > ol > li > div:first-child > p {
+    margin: -39px 0 14px -21px;
   }
 
   .marvel #main > section > div:first-child > h2 {
@@ -2795,4 +2803,10 @@ html.marvel body:has(.contact-page)::before {
 
 .marvel .contact-page .contact-email {
   font-size: clamp(16px, 1.8vw, 26px);
+}
+
+@media (max-width: 380px) {
+  .marvel .contact-page .contact-email {
+    font-size: 4.2vw;
+  }
 }
