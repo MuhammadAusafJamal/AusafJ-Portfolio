@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.14.4]—2026-12-06
+
 ### Fixed
 
 - **Phones: the default look scrolled sideways on every page.** The floating nav was wider
