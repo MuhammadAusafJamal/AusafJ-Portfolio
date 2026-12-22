@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.15.1]—2026-12-22
+
 ### Removed
 
 - **The portfolio site itself as a project.** Its case study and cover are gone from
