@@ -10,6 +10,11 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Removed
+
+- **The portfolio site itself as a project.** Its case study and cover are gone from
+  /projects; `/projects/ausafj-portfolio` now returns 404.
+
 ## [0.15.0]—2026-12-06
 
 ### Added
