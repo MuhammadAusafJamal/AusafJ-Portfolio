@@ -186,6 +186,8 @@ export async function generateMetadata(): Promise<Metadata> {
     // No title or description here. They would be inherited by every route and
     // show the homepage's words on a case study's card.
     twitter: { card: 'summary_large_image' },
+    // Bing Webmaster Tools ownership check.
+    verification: { other: { 'msvalidate.01': 'E57B46CC97997DCEA3B2964E91978E7D' } },
   };
 }
 

@@ -40,6 +40,7 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
   public deployment.
 - **The tourism platform's "no downtime" figure is gone.** Nothing measured it.
 - **AI skills** match the CV: "Agentic AI (basics)", "RAG (learning)", and no Claude API.
+- **Bing Webmaster Tools** verification tag.
 - **The downloadable resume** is regenerated from the current CV. It drops the unmeasured
   speed claim and the database features this site does not have.
 - **The About page said C# started in 2026.** It started with the .NET work in late 2024.
