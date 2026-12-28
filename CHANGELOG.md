@@ -22,7 +22,7 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 - **Page titles and descriptions** say who the page is about and what is on it. The
   homepage title now includes the role.
 - **`robots.txt` no longer blocks `/style-guide`**, so crawlers can read its `noindex`.
-- **`robots.txt` opts out of model training.** `GPTBot` and `ClaudeBot` are blocked. Search
+- **`robots.txt` opts out of model training.** `GPTBot`, `ClaudeBot` and `Google-Extended` are blocked. Search
   crawlers, including OpenAI's, Anthropic's and Perplexity's, stay allowed.
 
 ### Fixed
@@ -34,8 +34,14 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
   degree and college.
 - **The migration bullet claimed faster loading and better indexing.** Neither was
   measured, so it now states what was built.
-- **Madadgar's case study** now says bookings are simulated and one other person contributed.
+- **Madadgar's case study** now says what is simulated and that two other people contributed.
   It no longer lists TypeScript, calls the request spoken, or says the project is one commit.
+- **Madadgar and the IoT project are marked prototype**, not live. Neither has a working
+  public deployment.
+- **The tourism platform's "no downtime" figure is gone.** Nothing measured it.
+- **AI skills** match the CV: "Agentic AI (basics)", "RAG (learning)", and no Claude API.
+- **The downloadable resume** is regenerated from the current CV. It drops the unmeasured
+  speed claim and the database features this site does not have.
 - **The About page said C# started in 2026.** It started with the .NET work in late 2024.
 - **Screen readers** get section headings on the resume and contact pages, hear the
   contact form's result, and hear which project each "Case study" link opens.

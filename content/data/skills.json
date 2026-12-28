@@ -55,10 +55,9 @@
   {
     "group": "AI & tooling",
     "items": [
-      { "name": "LLM agents", "level": "working" },
+      { "name": "Agentic AI (basics)", "level": "familiar" },
       { "name": "Claude Code", "level": "working" },
-      { "name": "Claude API", "level": "familiar" },
-      { "name": "RAG", "level": "familiar" },
+      { "name": "RAG (learning)", "level": "familiar" },
       { "name": "Azure", "level": "working" },
       { "name": "Azure DevOps", "level": "working" },
       { "name": "GitHub Actions", "level": "working" },

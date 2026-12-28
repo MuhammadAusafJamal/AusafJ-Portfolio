@@ -5,7 +5,7 @@ summary: Turns a message in English, Roman Urdu, or Urdu into a matched home-ser
 role: Full-stack engineer
 startDate: '2025-11-01'
 endDate: present
-status: live
+status: prototype
 featured: false
 order: 1
 categories:
@@ -42,16 +42,23 @@ A React Native app on Expo, an Express backend, and an eight-agent pipeline that
 raw message and walks it through intake, intent extraction, provider matching, ranking, and
 booking. Gemini reads the intent. Auth and storage sit on Firebase.
 
-I built it for the Google Antigravity Hackathon with one other contributor. The providers are
-seeded demo data and bookings are simulated.
+I built it for the Google Antigravity Hackathon with two other contributors. Most of the
+commits are mine; theirs cover the initial project setup, onboarding, and parts of the chat and
+booking screens.
 
 The intake handles English, Roman Urdu, and Urdu. _"Mujhe kal subah G-13 mein AC technician
-chahiye"_ comes out the other side as a service type, an area, and a time window.
+chahiye"_ comes out the other side as a service type, an area, and a time.
+
+## What is simulated
+
+Intent extraction, provider ranking, confirmation emails, and local reminders run for real. The
+providers and services are seeded demo data, and availability and bookings are simulated. It was
+built as a hackathon entry and has no production users.
 
 ## Hard decision
 
-Provider ranking is a weighted blend of rating, availability, and distance rather than a
-single sort key. A pure rating sort starves new providers and a pure distance sort ignores
+Provider ranking is a weighted blend of rating, availability, distance, and response speed
+rather than a single sort key. A pure rating sort starves new providers and a pure distance sort ignores
 whether anyone is actually free.
 
 ## What I'd change
