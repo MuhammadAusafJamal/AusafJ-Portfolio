@@ -1,5 +1,5 @@
 /**
- * The `Person` graph, built once and rendered on the homepage and `/about`.
+ * The `Person` entity, built once and rendered on the homepage and `/about`.
  *
  * Answer engines resolve a person by cross-referencing the same entity across
  * pages, so both pages emit the identical object rather than each describing a
@@ -10,8 +10,12 @@
  * exists so a crawler doesn't have to infer any of it from prose, not to claim
  * anything the pages don't.
  */
-import type { Site, Social, SkillGroup } from '@ausaf/schema/types';
+import type { Project, Site, Social, SkillGroup } from '@ausaf/schema/types';
 import { CERTIFICATIONS, EDUCATION } from './credentials';
+
+/** One id per entity, so every page that mentions them means the same one. */
+const personId = (url: string) => `${url}/#person`;
+const websiteId = (url: string) => `${url}/#website`;
 
 const EMPLOYER = {
   '@type': 'Organization',
@@ -47,7 +51,9 @@ export function buildPersonSchema({
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': personId(site.url),
     name: site.name,
+    image: `${site.url}/me.png`,
     jobTitle: 'Software Engineer',
     description: ENTITY_DESCRIPTION,
     // The hero line, kept alongside the long description because it is the
@@ -66,7 +72,7 @@ export function buildPersonSchema({
     },
     email: `mailto:${site.email}`,
     url: site.url,
-    address: { '@type': 'PostalAddress', addressLocality: site.location },
+    address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
     sameAs: socials.map((social) => social.url),
     knowsAbout: skills.flatMap((group) => group.items.map((item) => item.name)),
     worksFor: EMPLOYER,
@@ -84,5 +90,62 @@ export function buildPersonSchema({
         ...(credential.issuerUrl === undefined ? {} : { url: credential.issuerUrl }),
       },
     })),
+  };
+}
+
+export function buildWebSiteSchema(site: Site) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId(site.url),
+    url: site.url,
+    name: site.name,
+    inLanguage: 'en',
+    publisher: { '@id': personId(site.url) },
+  };
+}
+
+export function buildProfilePageSchema(site: Site) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${site.url}/about`,
+    isPartOf: { '@id': websiteId(site.url) },
+    mainEntity: { '@id': personId(site.url) },
+  };
+}
+
+/** A case study: its breadcrumb trail and the work it describes. */
+export function buildProjectSchema(site: Site, project: Project) {
+  const url = `${site.url}/projects/${project.slug}`;
+  const person = { '@type': 'Person', '@id': personId(site.url), name: site.name, url: site.url };
+  // Someone else's repository takes a contribution. It is not this person's work
+  // to claim as author, and its source is not theirs either.
+  const contributed = project.role === 'Open-source contributor';
+  const code = contributed ? undefined : project.links.repo;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { name: 'Home', item: site.url },
+          { name: 'Projects', item: `${site.url}/projects` },
+          { name: project.title, item: url },
+        ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+      },
+      {
+        '@type': code === undefined ? 'CreativeWork' : 'SoftwareSourceCode',
+        '@id': `${url}#work`,
+        url,
+        name: project.title,
+        description: project.summary,
+        keywords: project.stack.join(', '),
+        ...(contributed ? { contributor: person } : { author: person }),
+        ...(code === undefined ? {} : { codeRepository: code }),
+        ...(project.cover === undefined ? {} : { image: `${site.url}${project.cover}` }),
+      },
+    ],
   };
 }

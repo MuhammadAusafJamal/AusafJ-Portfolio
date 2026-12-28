@@ -26,6 +26,7 @@ import { LookNudge, LookPicker } from '@/components/look-picker';
 import { LookRuntime } from '@/components/look-runtime';
 import { ThemeProvider } from '@/components/theme-provider';
 import { getSite } from '@/lib/content';
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from '@/lib/seo';
 import { DEFAULT_THEME, LOOK_STYLESHEETS, THEMES } from '@/lib/looks';
 import '@/styles/globals.css';
 
@@ -162,8 +163,7 @@ const THEME_FROM_QUERY = `try{var u=new URL(location.href),t=u.searchParams.get(
  * from the index. Every page sets its own instead.
  *
  * No `openGraph.images` either. `app/opengraph-image.tsx` supplies those for this
- * segment and every one below it. File-based metadata outranks the config kind, so
- * setting images in both places leaves a dead value that looks authoritative.
+ * segment, and `pageMetadata` handles the routes below it.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -171,22 +171,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: site.name,
-      template: `%s · ${site.name}`,
+      default: HOME_TITLE,
+      template: `%s · ${SITE_NAME}`,
     },
-    description: site.positioning,
+    description: HOME_DESCRIPTION,
     openGraph: {
       type: 'profile',
-      siteName: site.name,
-      title: site.name,
-      description: site.positioning,
+      siteName: SITE_NAME,
+      locale: 'en_US',
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
       url: site.url,
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: site.name,
-      description: site.positioning,
-    },
+    // No title or description here. They would be inherited by every route and
+    // show the homepage's words on a case study's card.
+    twitter: { card: 'summary_large_image' },
   };
 }
 

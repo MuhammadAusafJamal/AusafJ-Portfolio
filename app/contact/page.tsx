@@ -7,6 +7,7 @@
  */
 import type { Metadata } from 'next';
 import { getSite, getSocials } from '@/lib/content';
+import { pageMetadata } from '@/lib/seo';
 import { ContactForm } from '@/components/contact-form';
 import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
@@ -14,16 +15,12 @@ import { StatusDot } from '@/components/ui/status-dot';
 
 const DESCRIPTION = "The fastest way to reach me, and a form for whoever'd rather use one.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact',
-  description: DESCRIPTION,
-  alternates: { canonical: '/contact' },
-  openGraph: {
-    title: 'Contact',
-    description: DESCRIPTION,
-    url: '/contact',
-  },
-};
+  description:
+    'Email Muhammad Ausaf Jamal, a software engineer in Karachi, about a role or a project, or send a message through the form.',
+  path: '/contact',
+});
 
 export default async function Contact() {
   const [site, socials] = await Promise.all([getSite(), getSocials()]);
@@ -46,7 +43,11 @@ export default async function Contact() {
 
         <div className="contact-grid grid gap-6 xl:grid-cols-2">
           <div className="contact-block flex flex-col gap-6 rounded-card border border-border bg-surface p-6">
-            <p className="font-mono text-xs tracking-wide text-muted uppercase">
+            <p
+              role="heading"
+              aria-level={2}
+              className="font-mono text-xs tracking-wide text-muted uppercase"
+            >
               Contact information
             </p>
 
@@ -77,7 +78,13 @@ export default async function Contact() {
           </div>
 
           <div className="terminal flex flex-col gap-6 rounded-card border border-border bg-surface p-6">
-            <p className="font-mono text-xs tracking-wide text-muted uppercase">Send a message</p>
+            <p
+              role="heading"
+              aria-level={2}
+              className="font-mono text-xs tracking-wide text-muted uppercase"
+            >
+              Send a message
+            </p>
             <p className="text-sm text-subtle">Or use the form. It reaches the same inbox.</p>
             <ContactForm />
           </div>

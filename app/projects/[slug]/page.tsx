@@ -19,6 +19,9 @@ import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
 import { MetricRow } from '@/components/ui/metric-badge';
 import { TagList } from '@/components/ui/tag';
+import { JsonLd } from '@/components/json-ld';
+import { buildProjectSchema } from '@/lib/person-schema';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateStaticParams() {
   return (await getProjects()).map((project) => ({ slug: project.data.slug }));
@@ -36,21 +39,15 @@ export async function generateMetadata({
 
   const { title, summary } = project.data;
 
-  return {
+  // Its own canonical, not the layout's. The share image comes from
+  // `opengraph-image.tsx` beside this file.
+  return pageMetadata({
     title,
     description: summary,
-    // Its own canonical, not the layout's. Inheriting one would tell a crawler the
-    // homepage is the real version of this case study.
-    alternates: { canonical: `/projects/${slug}` },
-    // `openGraph` replaces the parent's rather than merging into it, so the url is
-    // restated here. The image comes from `opengraph-image.tsx` beside this file.
-    openGraph: {
-      type: 'article',
-      title,
-      description: summary,
-      url: `/projects/${slug}`,
-    },
-  };
+    path: `/projects/${slug}`,
+    type: 'article',
+    ownCard: true,
+  });
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -142,6 +139,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </main>
 
       <Footer name={site.name} socials={socials} />
+
+      <JsonLd data={buildProjectSchema(site, data)} />
     </>
   );
 }

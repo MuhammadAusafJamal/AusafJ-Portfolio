@@ -14,7 +14,7 @@
 /** Keyed by `group` in `content/data/skills.json`. Unmatched keys render nothing. */
 export const SKILL_GROUP_NOTES: Record<string, string> = {
   Languages:
-    'TypeScript wherever it is allowed. C# arrived with the .NET work in 2026 and I write it daily now.',
+    'TypeScript wherever it is allowed. C# came with the .NET work at the end of 2024, and I write it daily now.',
   Frontend:
     'Where most of my production work has been. React and Next.js on live client platforms, with Redux only where state genuinely earns it. The React 16 migration onto Next.js is the piece I would point at first.',
   Mobile:
@@ -67,7 +67,7 @@ export const FAQS: readonly Faq[] = [
   {
     question: 'Do you work with AI?',
     answer:
-      'Yes, and most of my learning goes there now. Madadgar runs an eight-agent LLM pipeline from intake to booking, and this site is built with Claude Code. I am studying LLMs and retrieval-augmented generation (RAG), and I am open to AI engineering and forward-deployed roles.',
+      'Yes, and most of my learning goes there now. Madadgar, a hackathon build, runs an eight-agent pipeline from a typed request to a simulated booking, and this site is built with Claude Code. I am studying LLMs and retrieval-augmented generation (RAG), and I am open to AI engineering and forward-deployed roles.',
   },
   {
     question: 'Are you open to remote work?',

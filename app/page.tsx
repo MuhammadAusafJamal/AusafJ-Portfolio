@@ -19,7 +19,8 @@ import {
   getSocials,
   getTestimonial,
 } from '@/lib/content';
-import { buildPersonSchema } from '@/lib/person-schema';
+import { buildPersonSchema, buildWebSiteSchema } from '@/lib/person-schema';
+import { JsonLd } from '@/components/json-ld';
 import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
 import { Contact } from '@/components/sections/contact';
@@ -100,11 +101,8 @@ export default async function Home() {
 
       <Footer name={site.name} socials={socials} />
 
-      <script
-        type="application/ld+json"
-        // The value is generated above from validated content, never from user input.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+      <JsonLd data={personSchema} />
+      <JsonLd data={buildWebSiteSchema(site)} />
     </>
   );
 }

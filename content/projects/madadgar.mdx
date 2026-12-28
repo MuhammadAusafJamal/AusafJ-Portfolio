@@ -1,7 +1,7 @@
 ---
 title: Madadgar
 slug: madadgar
-summary: Turns a spoken request for a home service into a matched, booked provider.
+summary: Turns a message in English, Roman Urdu, or Urdu into a matched home-service provider and a simulated booking.
 role: Full-stack engineer
 startDate: '2025-11-01'
 endDate: present
@@ -12,7 +12,7 @@ categories:
   - mobile
   - ai-first
 stack:
-  - TypeScript
+  - JavaScript
   - React Native
   - Expo
   - Node.js
@@ -23,7 +23,7 @@ links:
 metrics:
   - label: agents in the pipeline
     value: '8'
-    detail: Intake, extraction, matching, ranking, booking, and confirmation.
+    detail: Intent, location, provider search, ranking, decision, booking, follow-up, and notification.
   - label: languages parsed
     value: '3'
     detail: English, Roman Urdu, and Urdu, in one intake path.
@@ -40,7 +40,10 @@ out who to send. A form with dropdowns throws most of that away in the first fie
 
 A React Native app on Expo, an Express backend, and an eight-agent pipeline that takes the
 raw message and walks it through intake, intent extraction, provider matching, ranking, and
-booking. Auth and storage sit on Firebase.
+booking. Gemini reads the intent. Auth and storage sit on Firebase.
+
+I built it for the Google Antigravity Hackathon with one other contributor. The providers are
+seeded demo data and bookings are simulated.
 
 The intake handles English, Roman Urdu, and Urdu. _"Mujhe kal subah G-13 mein AC technician
 chahiye"_ comes out the other side as a service type, an area, and a time window.
@@ -53,6 +56,5 @@ whether anyone is actually free.
 
 ## What I'd change
 
-The whole thing landed as one commit under hackathon pressure, so the history shows none of
-the reasoning. The ranking weights also need to be validated against real bookings rather
-than judgment.
+The ranking weights were set by judgment. They need to be checked against real bookings, and
+the app does not take any yet.

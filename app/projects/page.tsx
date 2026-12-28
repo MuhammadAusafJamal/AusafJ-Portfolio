@@ -13,6 +13,7 @@ import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
 import { ProjectCard } from '@/components/ui/project-card';
 import { PROJECT_CATEGORY_LABELS } from '@/lib/project-categories';
+import { pageMetadata } from '@/lib/seo';
 import { PROJECTS_DESCRIPTION } from './description';
 
 /**
@@ -32,19 +33,14 @@ const CATEGORIES: { value: ProjectCategory; blurb: string }[] = [
   { value: 'creative', blurb: 'Three.js — WebGL, scenes, shaders, animation.' },
 ];
 
-export const metadata: Metadata = {
+// Every `?category=` view canonicalises to the unfiltered page. The share image
+// comes from `opengraph-image.tsx` beside this file.
+export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description: PROJECTS_DESCRIPTION,
-  alternates: { canonical: '/projects' },
-  // `openGraph` replaces the parent's rather than merging into it, so a page that
-  // sets a title here has to restate the url too or the share card points at the
-  // homepage. The image comes from `opengraph-image.tsx` beside this file.
-  openGraph: {
-    title: 'Projects',
-    description: PROJECTS_DESCRIPTION,
-    url: '/projects',
-  },
-};
+  path: '/projects',
+  ownCard: true,
+});
 
 export default async function Projects({
   searchParams,
