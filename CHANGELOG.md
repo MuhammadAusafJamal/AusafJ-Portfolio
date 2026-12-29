@@ -10,6 +10,48 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Added
+
+- **Structured data for the site, the About page and every case study.** `WebSite`,
+  `ProfilePage`, breadcrumbs and one `CreativeWork` or `SoftwareSourceCode` per project,
+  all pointing at the same `Person`.
+- **`/llms.txt`**, generated from the content.
+
+### Changed
+
+- **Page titles and descriptions** say who the page is about and what is on it. The
+  homepage title now includes the role.
+- **`robots.txt` no longer blocks `/style-guide`**, so crawlers can read its `noindex`.
+- **`robots.txt` opts out of model training.** `GPTBot`, `ClaudeBot` and `Google-Extended` are blocked. Search
+  crawlers, including OpenAI's, Anthropic's and Perplexity's, stay allowed.
+
+### Fixed
+
+- **/about, /resume and /contact had no share image.**
+- **Share cards on X showed the homepage's title and description** on every page.
+- **Subpages were missing `og:site_name`, and most were missing `og:type`.**
+- **The resume's Education section** showed the homepage proof line. It now lists the
+  degree and college.
+- **The migration bullet claimed faster loading and better indexing.** Neither was
+  measured, so it now states what was built.
+- **Madadgar's case study** now says what is simulated and that two other people contributed.
+  It no longer lists TypeScript, calls the request spoken, or says the project is one commit.
+- **Madadgar and the IoT project are marked prototype**, not live. Neither has a working
+  public deployment.
+- **The tourism platform's "no downtime" figure is gone.** Nothing measured it.
+- **AI skills** match the CV: "Agentic AI (basics)", "RAG (learning)", and no Claude API.
+- **Bing Webmaster Tools** verification tag.
+- **The downloadable resume** is regenerated from the current CV. It drops the unmeasured
+  speed claim and the database features this site does not have.
+- **The About page said C# started in 2026.** It started with the .NET work in late 2024.
+- **Screen readers** get section headings on the resume and contact pages, hear the
+  contact form's result, and hear which project each "Case study" link opens.
+
+### Security
+
+- Updated dependencies to clear 12 `npm audit` findings, including critical ones in
+  Next.js and the MongoDB driver.
+
 ## [0.15.1]—2026-12-22
 
 ### Removed

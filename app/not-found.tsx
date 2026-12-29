@@ -7,15 +7,17 @@
  * that has since been renamed—and the useful response is the shortest path to
  * what they were probably after.
  *
- * No `metadata` export: Next serves this for any unmatched route, so a canonical
- * URL here would claim one address for every wrong one. The layout's title
- * applies and nothing indexes a 404 anyway.
+ * The metadata is a title only. Next serves this for any unmatched route, so a
+ * canonical URL here would claim one address for every wrong one.
  */
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSite, getSocials } from '@/lib/content';
 import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
 import { Button } from '@/components/ui/button';
+
+export const metadata: Metadata = { title: 'Page not found' };
 
 const DESTINATIONS = [
   { href: '/projects', label: 'Projects', note: 'Case studies, filterable by category.' },

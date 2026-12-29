@@ -23,7 +23,7 @@ import {
 /** Max `featured: true` projects across the whole collection. Enforced in `bundle.ts`. */
 export const MAX_FEATURED_PROJECTS = 3;
 
-export const projectStatusSchema = z.enum(['live', 'archived', 'wip']);
+export const projectStatusSchema = z.enum(['live', 'archived', 'wip', 'prototype']);
 
 /** The `/projects` filter taxonomy—separate from `stack`, which is tech tags, not a type. */
 export const projectCategorySchema = z.enum(['mobile', 'web', 'ai-first', 'creative']);

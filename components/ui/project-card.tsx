@@ -39,7 +39,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="mt-auto flex flex-wrap items-center gap-6 font-mono text-xs">
         <Link href={`/projects/${project.slug}`} className="no-underline hover:underline">
-          Case study
+          Case study<span className="sr-only">: {project.title}</span>
         </Link>
         {project.links.live !== undefined && (
           <a

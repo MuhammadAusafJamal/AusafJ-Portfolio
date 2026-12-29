@@ -1,10 +1,9 @@
 /**
  * The homepage share card, and the fallback for any route without its own.
  *
- * Living at the root of `app/` means every segment below inherits it, so a page
- * added later gets a real card instead of nothing. The pages therefore declare no
- * `openGraph.images` at all—file-based metadata like this outranks the config kind,
- * and having two sources for one tag is how they end up disagreeing.
+ * A route that declares its own `openGraph` does not inherit this file, so
+ * `pageMetadata` in `lib/seo.ts` points those routes back at it. Routes with their own card
+ * file leave the image out of their config, so the file applies.
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
