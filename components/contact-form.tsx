@@ -93,7 +93,10 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6">
+      <div
+        role="status"
+        className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
+      >
         <p className="text-sm text-muted">
           Got it. Thanks for reaching out! I&apos;ll reply from the email above.
         </p>
@@ -119,6 +122,7 @@ export function ContactForm() {
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             maxLength={80}
             placeholder="Jane Recruiter"
@@ -133,6 +137,7 @@ export function ContactForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             placeholder="jane@company.com"
             className="rounded-tag border border-border bg-surface px-3 py-2 text-sm transition-colors duration-micro ease-standard focus-visible:border-border-strong"
@@ -171,7 +176,11 @@ export function ContactForm() {
         {status === 'submitting' ? 'Sending…' : 'Send message'}
       </button>
 
-      {status === 'error' && <p className="text-sm text-danger">{errorMessage}</p>}
+      {status === 'error' && (
+        <p role="alert" className="text-sm text-danger">
+          {errorMessage}
+        </p>
+      )}
     </form>
   );
 }

@@ -18,25 +18,21 @@ import Link from 'next/link';
 import { getCompanyHistory, getSite, getSkills, getSocials } from '@/lib/content';
 import { FAQS, SKILL_GROUP_NOTES } from '@/lib/about-content';
 import { CERTIFICATIONS, EDUCATION } from '@/lib/credentials';
-import { buildPersonSchema } from '@/lib/person-schema';
+import { buildPersonSchema, buildProfilePageSchema } from '@/lib/person-schema';
+import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/json-ld';
 import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
 import { Section } from '@/components/ui/section';
 import { TagList } from '@/components/ui/tag';
 
-const DESCRIPTION =
-  'Two-plus years of production work across two backend stacks, and the degree behind it.';
-
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
-  description: DESCRIPTION,
-  alternates: { canonical: '/about' },
-  openGraph: {
-    title: 'About',
-    description: DESCRIPTION,
-    url: '/about',
-  },
-};
+  description:
+    'Work history, skills, education and certifications of Muhammad Ausaf Jamal, software engineer at Technyx Systems in Karachi since July 2024.',
+  path: '/about',
+  type: 'profile',
+});
 
 const formatRange = (start: string, end: string) =>
   `${start.slice(0, 7)}—${end === 'present' ? 'Present' : end.slice(0, 7)}`;
@@ -93,8 +89,8 @@ export default async function About() {
             </p>
             <p>
               I finished a B.S. in Computer Science at the University of Karachi in December 2025.
-              Outside client work I build in Three.js and deploy every one of them, which is a habit
-              rather than a portfolio strategy: an unfinished scene teaches you nothing.
+              Outside client work I build in Three.js, and I deploy every scene. An unfinished one
+              teaches you nothing.
             </p>
             <p>
               I contribute to open source now and then. In November 2026 two of my pull requests
@@ -104,10 +100,10 @@ export default async function About() {
             </p>
             <p>
               Most of my learning time now goes into AI. Madadgar runs an eight-agent pipeline that
-              turns a spoken request into a booking, and this site is built with Claude Code under
-              its own agent instructions. Right now I am going deeper into how LLMs work and into
-              retrieval (RAG), on top of Anthropic&apos;s Claude 101 and Claude Code in Action
-              certificates. I am open to AI engineering and forward-deployed roles as well as
+              turns a typed request into a simulated booking, and this site is built with Claude
+              Code under its own agent instructions. Right now I am going deeper into how LLMs work
+              and into retrieval (RAG), on top of Anthropic&apos;s Claude 101 and Claude Code in
+              Action certificates. I am open to AI engineering and forward-deployed roles as well as
               software engineering ones. Forward-deployed work is building on a client&apos;s own
               platform, which is what I have done at Technyx since 2024.
             </p>
@@ -224,19 +220,12 @@ export default async function About() {
 
       <Footer name={site.name} socials={socials} />
 
-      <script
-        type="application/ld+json"
-        // The value is generated above from validated content, never from user input.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
-
-      <script
-        type="application/ld+json"
-        // Same answers as the rendered <dl> above, from the same array. Google
-        // stopped showing FAQ rich results for most sites in 2023; this is here
-        // for the answer engines that still parse it, not for a snippet.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={personSchema} />
+      <JsonLd data={buildProfilePageSchema(site)} />
+      {/* Same answers as the rendered <dl> above, from the same array. Google
+          stopped showing FAQ rich results for most sites in 2023; this is here
+          for the answer engines that still parse it. */}
+      <JsonLd data={faqSchema} />
     </>
   );
 }

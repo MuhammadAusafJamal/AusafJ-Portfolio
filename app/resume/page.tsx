@@ -15,22 +15,17 @@ import {
   getSkills,
   getSocials,
 } from '@/lib/content';
-import { CERTIFICATIONS } from '@/lib/credentials';
+import { CERTIFICATIONS, EDUCATION } from '@/lib/credentials';
+import { pageMetadata } from '@/lib/seo';
 import { Footer } from '@/components/footer';
 import { Nav } from '@/components/nav';
 
-const DESCRIPTION = 'Skills, experience, and projects—viewable here, downloadable as a PDF.';
-
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Resume',
-  description: DESCRIPTION,
-  alternates: { canonical: '/resume' },
-  openGraph: {
-    title: 'Resume',
-    description: DESCRIPTION,
-    url: '/resume',
-  },
-};
+  description:
+    'Resume of Muhammad Ausaf Jamal, software engineer in Karachi: React, Next.js, Node.js and ASP.NET Core experience, with a PDF download.',
+  path: '/resume',
+});
 
 export default async function Resume() {
   const [site, socials, skills, history, projects] = await Promise.all([
@@ -75,7 +70,11 @@ export default async function Resume() {
         </div>
 
         <section className="mt-16">
-          <p className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase">
+          <p
+            role="heading"
+            aria-level={2}
+            className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase"
+          >
             Technical skills
           </p>
           <dl className="mt-5 flex flex-col gap-3">
@@ -89,7 +88,11 @@ export default async function Resume() {
         </section>
 
         <section className="mt-16">
-          <p className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase">
+          <p
+            role="heading"
+            aria-level={2}
+            className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase"
+          >
             Professional experience
           </p>
           <div className="mt-5 flex flex-col gap-8">
@@ -117,14 +120,31 @@ export default async function Resume() {
         </section>
 
         <section className="mt-16">
-          <p className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase">
+          <p
+            role="heading"
+            aria-level={2}
+            className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase"
+          >
             Education
           </p>
-          <p className="mt-5 text-sm">{site.proof}</p>
+          <ul className="mt-5 flex flex-col gap-2">
+            {EDUCATION.map((entry) => (
+              <li key={entry.qualification} className="text-sm">
+                {entry.qualification} — {entry.institution}{' '}
+                <span className="font-mono text-xs text-subtle">
+                  ({entry.start}—{entry.end})
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-16">
-          <p className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase">
+          <p
+            role="heading"
+            aria-level={2}
+            className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase"
+          >
             Certifications
           </p>
           <ul className="mt-5 flex flex-col gap-1">
@@ -138,7 +158,11 @@ export default async function Resume() {
         </section>
 
         <section className="mt-16">
-          <p className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase">
+          <p
+            role="heading"
+            aria-level={2}
+            className="border-b border-border pb-3 font-mono text-xs tracking-wide text-muted uppercase"
+          >
             Selected projects
           </p>
           <div className="mt-5 flex flex-col gap-4">

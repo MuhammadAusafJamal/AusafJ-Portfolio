@@ -27,9 +27,6 @@ metrics:
   - label: REST endpoints integrated
     value: '4+'
     detail: Each one with validation and error handling on every call.
-  - label: downtime
-    value: None
-    detail: The legacy app kept serving traffic through every step.
 confidential: true
 draft: false
 ---
@@ -37,8 +34,8 @@ draft: false
 ## Problem
 
 A tourism platform with real users on it: a website and native Android and iOS
-apps, all reading the same content. The web front end ran on React 16, old enough to be
-holding back both performance and hiring, and there was no window to stop shipping.
+apps, all reading the same content. The web front end ran on React 16, and there was no
+window to stop shipping.
 
 ## Approach
 
