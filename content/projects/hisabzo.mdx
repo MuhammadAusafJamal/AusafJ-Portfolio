@@ -1,0 +1,42 @@
+---
+title: Hisabzo
+slug: hisabzo
+summary: A free web app for tracking loans, udhaar and repayments. I built its dark mode and contact editing.
+role: Front-end contributor
+startDate: '2026-11-17'
+endDate: present
+teamSize: 2
+status: live
+featured: false
+order: 5
+categories:
+  - web
+stack:
+  - TypeScript
+  - React
+  - Next.js
+links:
+  live: https://www.hisabzo.online
+draft: false
+---
+
+## Problem
+
+Money lent to friends and family usually lives in memory or in a paper khata. Hisabzo keeps one
+ledger per person, records each loan and repayment, and shows who owes whom.
+
+## My part
+
+Hisabzo is another developer's product, and most of the code is theirs. I contributed front-end
+work on a Next.js and TypeScript codebase:
+
+- Dark mode across the landing page and the signed-in app, with a theme toggle and a setting.
+- Editing for ledger contacts, and a layout fix for the chips on their cards.
+- A fix for the dashboard skeleton flashing when a signed-out visitor first opened the site.
+- Smaller fixes to dates, hints, toasts and page titles.
+
+## Hard decision
+
+Switching theme made buttons and cards change colour late, because each one animated at its own
+speed. The fix turns transitions off for the two frames in which the theme changes, then turns
+them back on, so hover animations still work the rest of the time.
