@@ -10,6 +10,14 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Changed
+
+- **Hisabzo has a cover screenshot.**
+
+### Removed
+
+- **The IoT Sensor Data Management case study.**
+
 ## [0.17.0] - 2026-12-31
 
 ### Added
