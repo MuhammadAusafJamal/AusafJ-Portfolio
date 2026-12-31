@@ -12,6 +12,7 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ### Changed
 
+- Meta Astryx case study dates now run to present.
 - **Hisabzo has a cover screenshot.**
 
 ### Removed
