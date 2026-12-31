@@ -10,6 +10,10 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+### Added
+
+- **Hisabzo** case study: a contribution to a live udhaar and money tracker.
+
 ## [0.16.0] - 2026-12-29
 
 ### Added
