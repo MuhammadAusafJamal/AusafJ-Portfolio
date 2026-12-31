@@ -10,6 +10,8 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-31
+
 ### Changed
 
 - Meta Astryx case study dates now run to present.
