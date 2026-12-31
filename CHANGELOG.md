@@ -10,6 +10,17 @@ change that invalidates existing MDX; **minor**—a new page, section, or CLI co
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-31
+
+### Changed
+
+- Meta Astryx case study dates now run to present.
+- **Hisabzo has a cover screenshot.**
+
+### Removed
+
+- **The IoT Sensor Data Management case study.**
+
 ## [0.17.0] - 2026-12-31
 
 ### Added
